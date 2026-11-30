@@ -210,12 +210,14 @@ private fun FileRow(
             tint = MaterialTheme.colorScheme.primary
         )
         Spacer(modifier = Modifier.width(16.dp))
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
+            // Let the file name wrap onto as many lines as it needs instead of truncating with an
+            // ellipsis. Truncated names were indistinguishable when several files shared a long
+            // prefix and differed only at the end (#137). The weight above bounds this Column to the
+            // space left after the icon, so the name wraps within the row rather than overflowing.
             Text(
                 text = name,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                style = MaterialTheme.typography.bodyLarge
             )
             if (path != null) {
                 Text(
