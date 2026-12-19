@@ -8,8 +8,12 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import androidx.core.content.ContextCompat
+import com.manichord.mgit.utils.LocalNetwork
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -166,6 +170,16 @@ class MainActivity : SheimiFragmentActivity() {
     fun launchImportKey() {
         // Private keys have no reliable MIME type, so allow any file through.
         importKeyLauncher.launch(arrayOf("*/*"))
+    }
+
+    /** Asks for ACCESS_LOCAL_NETWORK before a clone that targets a LAN host (issue #141). The
+     * clone proceeds whether or not it is granted: a denial just leaves the LAN connection
+     * blocked (the same timeout as before), and we don't want to hard-block the user, since the
+     * host heuristic in LocalNetwork can occasionally misfire on a public address. */
+    private val localNetworkPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { _ ->
+        cloneViewModel.cloneRepo()
     }
 
     /** The live privateKeyManage screen's state/dispatch object, if that route is currently
@@ -613,6 +627,14 @@ class MainActivity : SheimiFragmentActivity() {
         /** Set by the home-screen widget's "open repo" tap action (see widget/RepoWidgetActions.kt)
          * to route straight to that repo's detail screen instead of the repo list. */
         const val EXTRA_OPEN_REPO_ID = "com.manichord.mgit.OPEN_REPO_ID"
+
+        /** String literal rather than Manifest.permission.ACCESS_LOCAL_NETWORK so this compiles
+         * and behaves identically regardless of the platform constant's availability. */
+        private const val ACCESS_LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
+
+        /** Android 17. Local Network Protection is enforced only for apps targeting this or
+         * higher; no VERSION_CODES constant for it exists in the current compile SDK. */
+        private const val LOCAL_NETWORK_ENFORCED_SDK = 37
     }
 
     private fun initUpdatedSSL() {
@@ -624,9 +646,26 @@ class MainActivity : SheimiFragmentActivity() {
         val valid = cloneViewModel.validate()
         if (valid) {
             hideCloneView()
-            cloneViewModel.cloneRepo()
+            if (needsLocalNetworkPermission(cloneViewModel.remoteUrl)) {
+                // Request first, then clone from the launcher callback. remoteUrl isn't cleared
+                // until cloneViewModel.cloneRepo() runs, so it's still intact for the callback.
+                localNetworkPermissionLauncher.launch(ACCESS_LOCAL_NETWORK)
+            } else {
+                cloneViewModel.cloneRepo()
+            }
         }
         return valid
+    }
+
+    /** True only when this build can actually be blocked by Local Network Protection and the
+     * remote looks local and we don't already hold the permission (issue #141). Below API 37 the
+     * platform grants it implicitly, so Google's guidance is to neither declare intent nor ask. */
+    private fun needsLocalNetworkPermission(remoteUrl: String): Boolean {
+        if (Build.VERSION.SDK_INT < LOCAL_NETWORK_ENFORCED_SDK) return false
+        if (ContextCompat.checkSelfPermission(this, ACCESS_LOCAL_NETWORK) ==
+            PackageManager.PERMISSION_GRANTED
+        ) return false
+        return LocalNetwork.isLocalNetworkRemote(remoteUrl)
     }
 
     private fun showCloneView() {

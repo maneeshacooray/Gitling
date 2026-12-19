@@ -3,6 +3,13 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17 (API 37) enforces Local Network Protection for apps targeting SDK 37 (we do):
+         reaching a LAN/private address (e.g. a self-hosted Forgejo or Gitea on 192.168.x) needs
+         this runtime permission, or the socket is silently dropped and the clone just times out
+         (issue #141). It is in the NEARBY_DEVICES group and is requested at runtime, only when a
+         remote actually looks local, in MainActivity (see LocalNetwork + cloneRepo). Declaring it
+         is harmless below API 37, where the platform grants it implicitly via INTERNET. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <!-- Requested lazily (see SheimiFragmentActivity.requestMediaFileAccess) only when a diff,
          stage or repo move actually hits the scoped-storage EACCES this works around (see
          FsUtils.findEaccesFile), and only below API 33. On API 33+ the equivalent would be
