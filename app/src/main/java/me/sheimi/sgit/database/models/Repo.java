@@ -262,6 +262,15 @@ public class Repo implements Comparable<Repo>, Serializable {
         RepoDbManager.updateRepo(mID, values);
     }
 
+    /** Overwrites the stored remote URL (used after resolving a nostr:// address to a git clone
+     * URL, so the clone and all later fetch/pull use the resolved URL; see #133). */
+    public void setRemoteURL(String url) {
+        mRemoteURL = url;
+        ContentValues values = new ContentValues();
+        values.put(RepoContract.RepoEntry.COLUMN_NAME_REMOTE_URL, url);
+        RepoDbManager.updateRepo(mID, values);
+    }
+
     private void writeObject(java.io.ObjectOutputStream out) throws IOException {
         out.writeInt(mID);
         out.writeObject(mRemoteURL);

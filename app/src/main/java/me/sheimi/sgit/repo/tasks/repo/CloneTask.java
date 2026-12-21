@@ -18,6 +18,7 @@ import java.util.Locale;
 
 import com.manichord.mgit.transport.RemoteObjectFormat;
 import com.manichord.mgit.transport.SslTrustStore;
+import com.manichord.mgit.transport.nostr.NostrRepoResolver;
 import me.sheimi.android.activities.SheimiFragmentActivity;
 import me.sheimi.android.utils.BasicFunctions;
 import me.sheimi.android.utils.Profile;
@@ -153,6 +154,22 @@ public class CloneTask extends RepoRemoteOpTask {
     }
 
     public boolean cloneRepo() {
+        // NIP-34 / ngit (#133): a nostr:// address is not a git URL. Resolve it to the real git
+        // clone URL from the repository announcement on relays, and persist that so the clone and
+        // all later fetch/pull use it directly.
+        String remote = mRepo.getRemoteURL();
+        if (NostrRepoResolver.isNostrUrl(remote)) {
+            try {
+                String resolved = NostrRepoResolver.resolveCloneUrl(remote);
+                Timber.d("resolved nostr url to %s", resolved);
+                mRepo.setRemoteURL(resolved);
+            } catch (Throwable e) {
+                Timber.e(e, "could not resolve nostr url: %s", remote);
+                setError(R.string.error_nostr_resolve_failed);
+                return false;
+            }
+        }
+
         File localRepo = mRepo.getDir();
         CloneCommand cloneCommand = Git.cloneRepository()
                 .setURI(mRepo.getRemoteURL()).setCloneAllBranches(true)
