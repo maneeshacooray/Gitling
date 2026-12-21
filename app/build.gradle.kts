@@ -333,6 +333,9 @@ dependencies {
     implementation(libs.conscrypt)
     implementation(libs.bcprov)
 
+    // Nostr relay WebSocket + NIP-05 lookups for ngit/NIP-34 clone support (#133)
+    implementation(libs.okhttp)
+
     implementation(libs.acra.mail)
     implementation(libs.acra.dialog)
 
