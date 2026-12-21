@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="widget_label">Gitling 儲存庫</string>
+    <string name="widget_description">顯示你已複製的儲存庫，以及各儲存庫是否有尚未 commit 的變更。輕觸儲存庫即可開啟。</string>
+    <string name="widget_pin_not_supported">你的啟動器不支援以這種方式新增小工具，請改為長按主畫面並選擇「小工具」。</string>
+    <string name="default_text">預設文字</string>
+    <string name="title_clone_repo">複製儲存庫</string>
+
+    <!-- action -->
+    <string name="action_settings">設定</string>
+    <string name="action_mode_rename_key">重新命名金鑰</string>
+    <string name="action_mode_rename_branch">重新命名分支</string>
+    <string name="action_manage_private_key">私密金鑰</string>
+    <string name="action_generate_private_key">產生金鑰</string>
+    <string name="action_import_private_key">匯入金鑰</string>
+    <string name="success_import_key">已匯入金鑰</string>
+    <string name="error_import_key_failed">無法匯入金鑰</string>
+    <string name="action_mode_show_private_key">顯示私密金鑰</string>
+    <string name="action_mode_show_public_key">顯示公開金鑰</string>
+    <string name="action_mode_edit_key_password">編輯金鑰密碼</string>
+    <string name="action_feedback">意見回饋</string>
+    <string name="action_mode_diff">差異</string>
+    <string name="action_reset">重設</string>
+    <string name="action_toggle_drawer">切換側邊選單</string>
+    <string name="action_copy_commit_str">複製 Commit 雜湊值</string>
+    <string name="action_mode_create_tag">標籤</string>
+    <string name="dialog_create_tag_title">建立標籤</string>
+    <string name="dialog_create_tag_hint">標籤名稱（例如 v1.0.0）</string>
+    <string name="alert_tag_name_required">請輸入標籤名稱</string>
+    <string name="alert_tag_already_exists">已有同名的標籤</string>
+    <string name="success_create_tag">已建立標籤</string>
+
+    <!-- label msg -->
+    <string name="label_ok">確定</string>
+    <string name="label_remote_url">遠端網址</string>
+    <string name="label_cancel">取消</string>
+    <string name="dialog_path_title">路徑</string>
+    <string name="dialog_path_label">目錄路徑（相對於儲存庫根目錄）</string>
+    <string name="dialog_path_invalid">找不到資料夾</string>
+    <string name="dialog_path_out_of_repo">路徑位於儲存庫之外</string>
+    <string name="label_clone">複製儲存庫</string>
+    <string name="label_init">初始化</string>
+    <string name="label_delete">刪除</string>
+    <string name="label_generate_key">產生金鑰</string>
+    <string name="label_dialog_generate_key">產生金鑰</string>
+    <string name="label_username">使用者名稱</string>
+    <string name="label_password">密碼</string>
+    <string name="label_new_file_name">新檔名</string>
+    <string name="label_key_size">金鑰長度</string>
+    <string name="label_rename">重新命名</string>
+    <string name="label_send_feedback">傳送意見回饋</string>
+    <string name="label_import">匯入</string>
+    <string name="label_push">推送</string>
+    <string name="label_push_all">全部推送</string>
+    <string name="label_create">建立</string>
+    <string name="label_checkout">簽出</string>
+    <string name="label_git_name">名稱</string>
+    <string name="label_git_email">電子郵件</string>
+    <string name="label_git_name_per_repo">Committer 名稱（此儲存庫）</string>
+    <string name="label_git_email_per_repo">Committer 電子郵件（此儲存庫）</string>
+    <string name="label_done">完成</string>
+    <string name="label_save">儲存</string>
+    <string name="label_choose_app_to_open">開啟方式…</string>
+    <string name="label_choose_app_to_edit">編輯方式…</string>
+    <string name="label_new_branch_name">新分支</string>
+    <string name="label_anonymous_checkout">匿名簽出</string>
+
+    <!-- for title -->
+    <string name="title_activity_repo_detail">儲存庫</string>
+    <string name="title_activity_commit_diff">差異：   </string>
+    <string name="title_section1">第 1 區</string>
+    <string name="title_section2">第 2 區</string>
+    <string name="title_section3">第 3 區</string>
+    <string name="tab_files_label">檔案</string>
+    <string name="tab_file_label">檔案</string>
+    <string name="tab_commits_label">Commit</string>
+    <string name="tab_status_label">狀態</string>
+    <string name="tab_console_label">主控台</string>
+
+    <!-- Dialog Msg -->
+    <string name="dialog_choose_branch_title">選擇分支</string>
+    <string name="dialog_choose_option">選擇選項…</string>
+    <string name="dialog_rename_repo_title">重新命名儲存庫</string>
+    <string name="dialog_rename_repo_hint">儲存庫名稱</string>
+    <string name="dialog_delete_repo_title">確認刪除</string>
+    <string name="dialog_delete_repo_msg">確定要刪除這個儲存庫嗎？</string>
+    <string name="dialog_rename_key_title">重新命名</string>
+    <string name="dialog_edit_key_password_title">金鑰密碼</string>
+    <string name="dialog_rename_branch_title">重新命名</string>
+    <string name="dialog_rename_file_title">重新命名</string>
+    <string name="dialog_choose_language_title">選擇語言</string>
+    <string name="dialog_comfirm_import_repo_title">匯入儲存庫</string>
+    <string name="dialog_comfirm_import_repo_msg">確定要匯入這個儲存庫嗎？</string>
+    <string name="dialog_merge_title">選擇要合併的分支</string>
+    <string name="dialog_merge_checkbox">合併後 commit</string>
+    <string name="dialog_file_delete">刪除檔案</string>
+    <string name="dialog_file_delete_msg">確定要從工作目錄中刪除這個檔案或目錄嗎？</string>
+    <string name="dialog_file_remove_cached">從索引移除檔案</string>
+    <string name="dialog_file_remove_cached_msg">確定要從索引中刪除這個檔案或目錄嗎？</string>
+    <string name="dialog_file_remove_force">強制移除檔案</string>
+    <string name="dialog_file_remove_force_msg">確定要從工作目錄和索引中刪除這個檔案或目錄嗎？</string>
+    <string name="dialog_key_delete">刪除金鑰</string>
+    <string name="dialog_key_delete_msg">確定要刪除這把金鑰嗎？</string>
+    <string name="dialog_branch_delete">刪除分支</string>
+    <string name="dialog_branch_delete_msg">確定要刪除這個分支嗎？</string>
+    <string name="dialog_reset_commit_title">重設變更</string>
+    <string name="dialog_reset_commit_msg">確定要捨棄所有變更嗎？</string>
+    <string name="dialog_create_dir_title">新增目錄</string>
+    <string name="dialog_create_dir_hint">目錄名稱</string>
+    <string name="dialog_create_file_title">新增檔案</string>
+    <string name="dialog_create_file_hint">檔案名稱</string>
+    <string name="dialog_comfirm_checkout_commit_title">確認簽出</string>
+    <string name="dialog_comfirm_checkout_commit_msg">簽出分支</string>
+    <string name="dialog_profile_preferences_title">偏好設定</string>
+    <string name="dialog_prompt_for_password_title">需要驗證</string>
+    <string name="dialog_prompt_for_password_title_auth_fail">驗證失敗</string>
+    <string name="dialog_prompt_for_password_checkbox">儲存使用者名稱和密碼</string>
+    <string name="dialog_title_you_want_to">你想要…</string>
+    <string name="dialog_create_branch_title">建立新分支</string>
+    <string name="dialog_create_branch_hint">分支名稱</string>
+    <string name="dialog_clone_recursive">遞迴複製</string>
+    <string name="dialog_clone_shallow">淺層複製（僅最新歷史記錄）</string>
+    <string name="dialog_clone_too_large_title">儲存庫過大</string>
+    <string name="dialog_clone_too_large_msg">這個儲存庫太大，無法在此裝置上完整複製。要改為只複製最新的歷史記錄（淺層複製）嗎？</string>
+    <string name="label_clone_shallow">淺層複製</string>
+    <string name="dialog_ssl_untrusted_title">憑證不受信任</string>
+    <string name="dialog_ssl_untrusted_msg">無法驗證此伺服器的憑證。憑證可能是自行簽署的，或由你的裝置不信任的憑證授權單位核發。要從現在起信任此伺服器並繼續嗎？這樣做的安全性較低，請只對你自己管理的伺服器這麼做。</string>
+    <string name="label_trust_server">信任並繼續</string>
+    <string name="preference_trusted_servers">信任的伺服器</string>
+    <string name="preference_trusted_servers_summary">檢視已略過憑證警告並信任的伺服器</string>
+    <string name="preference_trusted_servers_none">尚未信任任何伺服器。</string>
+    <string name="dialog_show_unstaged_diff">未暫存的差異</string>
+    <string name="dialog_show_staged_diff">已暫存的差異</string>
+    <string name="dialog_show_invalid_remote">遠端回報無效</string>
+    <string name="dialog_not_supported">不支援</string>
+    <string name="dialog_not_supported_msg">你的裝置不支援這項功能，詳情請參閱使用手冊。</string>
+    <string name="dialog_error_title">發生錯誤</string>
+    <string name="dialog_error_send_report">傳送錯誤報告</string>
+    <string name="dialog_error_occurred_msg">發生未預期的錯誤</string>
+    <string name="dialog_keymap_title">快速鍵</string>
+    <string name="dialog_keymap_mesg"> C - Commit\n F - 檔案\n S - 狀態\n ? - 說明\n</string>
+    <string name="dialog_open_remote">開啟遠端網址</string>
+    <string name="dialog_open_remote_title">選擇要用來開啟遠端 %s 的應用程式</string>
+    <string name="dialog_open_remote_no_app_available">沒有可開啟此網址的應用程式</string>
+
+    <!-- Others -->
+    <string name="pull_msg_init">正在拉取… </string>
+    <string name="progress_left_init">0%</string>
+    <string name="progress_right_init">0/0</string>
+    <string name="push_msg_init">正在推送… </string>
+    <string name="fetch_msg_init">正在擷取… </string>
+    <string name="title_activity_private_key_manage">管理私密金鑰</string>
+    <string name="hello_world">你好，世界！</string>
+    <string name="title_activity_explore_file">瀏覽檔案</string>
+    <string name="title_activity_settings">設定</string>
+    <string name="title_config_repo">儲存庫設定</string>
+
+    <!-- toast msg -->
+    <string name="feedback_subject">意見回饋</string>
+    <string name="cannot_delete_branch">無法刪除 %s</string>
+    <string name="cannot_delete_current_branch">無法刪除目前已簽出的分支 %s</string>
+
+    <!-- Preferences -->
+
+    <string name="preference_repo_location">儲存庫的根儲存位置</string>
+    <string name="pref_category_title_general">一般</string>
+    <string name="action_select_root_dir">選為根資料夾</string>
+    <string name="action_create_new_dir">建立新資料夾</string>
+    <string name="pref_category_title_git_profile">Git 身分</string>
+    <string name="preference_git_user_name">使用者名稱</string>
+    <string name="preference_git_user_email">使用者電子郵件</string>
+    <string name="pref_category_title_about">關於</string>
+    <string name="preference_send_feedback">意見回饋</string>
+    <string name="preference_send_feedback_summary">在 GitHub 上建立新的 Issue 來提交意見回饋</string>
+    <string name="preference_app_version">版本</string>
+    <string name="preference_manage_ssh_keys_summary">管理 SSH 金鑰</string>
+    <string name="preference_manage_ssh_keys">SSH 金鑰</string>
+    <string name="preference_use_gravatar">使用 Gravatar 圖片</string>
+    <string name="preference_use_gravatar_summary">從 gravatar.com 載入大頭貼圖片</string>
+    <string name="pref_category_title_security">安全性</string>
+    <string name="preference_use_theme">選擇色彩主題</string>
+    <string name="preference_use_dynamic_color">使用桌布色彩</string>
+    <string name="preference_use_dynamic_color_summary">讓 Gitling 的色彩配合你的桌布（Material You），而非 Gitling 的品牌色</string>
+    <string name="preference_add_widget">將小工具新增至主畫面</string>
+    <string name="preference_add_widget_summary">顯示你的儲存庫，以及各儲存庫是否有尚未 commit 的變更</string>
+    <string name="preference_use_shared_media_storage">讓其他應用程式可以看到儲存庫</string>
+    <string name="preference_use_shared_media_storage_summary">將儲存庫存放在其他應用程式（例如具有儲存空間存取權的檔案管理員）也能存取的位置，而不是 Gitling 自己的私人資料夾</string>
+    <string name="preference_app_font">應用程式字型</string>
+    <string name="action_git_profile">Git 身分</string>
+    <string name="action_open_in_other_app">在其他應用程式中開啟</string>
+    <string name="action_add_private_key">新增私密金鑰</string>
+
+    <!-- Crash reporting via ACRA -->
+    <string name="crash_toast_text">Gitling 發生錯誤，正在收集資料以透過電子郵件傳送當機報告</string>
+
+    <!-- Intent filters -->
+    <string name="cloning">正在複製… </string>
+    <string name="importing">正在匯入… </string>
+    <string name="clone_with_mgit">使用 Gitling 複製</string>
+    <string name="invalid_url">網址無效！</string>
+    <string name="initialising">正在初始化… </string>
+    <string name="repository_already_present">儲存庫已存在！</string>
+    <string name="error_no_worktree">這是裸儲存庫！</string>
+    <string name="error_invalid_index">Git 索引無效！</string>
+    <string name="error_file_not_found">找不到檔案！</string>
+    <string name="preference_eng_lang">使用英文介面</string>
+    <string name="preference_eng_lang_summary">使用英文，而不使用預設語言</string>
+    <string name="preference_choose_language">選擇語言</string>
+    <string name="preference_language_system_default">系統預設</string>
+    <string name="toast_submodule_update_success">已更新子模組</string>
+    <string name="file_op_add_to_stage">加入暫存區</string>
+    <string name="file_op_checkout">簽出（重設變更）</string>
+    <string name="file_op_delete">刪除</string>
+    <string name="file_op_remove_cached">從索引移除（保留本機檔案）</string>
+    <string name="file_op_remove_force">強制移除（同時刪除本機檔案）</string>
+    <string name="file_op_make_executable">設為可執行</string>
+    <string name="file_op_make_not_executable">設為不可執行</string>
+    <string name="file_op_rename">重新命名</string>
+    <string name="label_fix_file_access">修正存取權</string>
+    <string name="label_try_again">再試一次</string>
+    <string name="dialog_fix_file_access_title">修正檔案存取權</string>
+    <string name="dialog_fix_file_access_message">由於「%1$s」是由其他應用程式新增至共用的儲存庫資料夾，Android 會封鎖 Gitling 讀取該檔案。\n\nGitling 可以將每個被封鎖的檔案換成一份由 Gitling 自己建立的相同複本，藉此修正這個問題。請輕觸「修正存取權」，然後在下一個畫面確認資料夾。這項操作只需要做一次。</string>
+    <string name="dialog_fix_file_access_wrong_folder">該資料夾中沒有「%1$s」。請選擇 Gitling 為你開啟的資料夾，然後確認。</string>
+    <string name="label_import_repo">從這部裝置匯入</string>
+    <string name="label_import_folder">資料夾</string>
+    <string name="label_import_zip">ZIP 檔案</string>
+    <string name="label_open_repo">開啟</string>
+    <string name="dialog_import_repo_title">匯入儲存庫</string>
+    <string name="dialog_import_repo_intro">從資料夾或 ZIP 檔案將儲存庫複製到 Gitling。</string>
+    <string name="dialog_import_repo_risk_copy">原本的資料夾或檔案不會被變更。</string>
+    <string name="dialog_import_repo_risk_private">無法選取 Android/data 資料夾，請改用 ZIP 檔案。</string>
+    <string name="dialog_import_repo_risk_modes">不會保留檔案權限和符號連結。</string>
+    <string name="dialog_import_repo_risk_credentials">不會複製已儲存的密碼和 SSH 金鑰。</string>
+    <string name="dialog_import_name_title">為儲存庫命名</string>
+    <string name="dialog_import_name_hint">名稱</string>
+    <string name="dialog_import_name_destination">匯入至：%1$s</string>
+    <string name="alert_import_name_dot">名稱不能以「.」開頭</string>
+    <string name="dialog_importing_title">正在匯入 %1$s</string>
+    <string name="importing_progress">%1$s / %2$s</string>
+    <string name="importing_progress_unknown">已複製 %1$s</string>
+    <string name="dialog_import_done_title">已匯入儲存庫</string>
+    <string name="dialog_import_done_message">%1$s 已就緒（%2$s）。</string>
+    <string name="dialog_import_done_modes">此複本已忽略檔案權限和符號連結。</string>
+    <string name="dialog_import_done_skipped">已略過部分位於儲存庫資料夾以外的檔案。</string>
+    <string name="toast_import_cancelled">已取消匯入，未匯入任何內容。</string>
+    <string name="label_add_repository">新增儲存庫</string>
+    <string name="label_close_menu">關閉選單</string>
+    <string name="label_menu_clone">複製儲存庫</string>
+    <string name="label_menu_new_local">新增本機儲存庫</string>
+    <string name="label_current_branch">目前分支</string>
+    <string name="label_all_branches">所有分支</string>
+    <plurals name="repo_count">
+        <item quantity="other">%d 個儲存庫</item>
+    </plurals>
+    <string name="label_switch_branch">切換分支</string>
+    <string name="label_diff">差異</string>
+    <string name="label_diff_staged">已暫存的變更</string>
+    <string name="label_diff_working_tree">工作樹的變更</string>
+    <string name="label_pull">拉取</string>
+    <string name="label_commit">Commit</string>
+    <string name="label_pull_options">拉取選項</string>
+    <string name="label_push_options">推送選項</string>
+    <string name="menu_force_pull">強制拉取</string>
+    <string name="menu_force_push">強制推送</string>
+    <string name="menu_push_all">推送所有分支</string>
+    <string name="menu_choose_remote">選擇遠端…</string>
+    <string name="dialog_force_pull_msg">從 origin 拉取，並將此分支重設為與遠端一致。不在遠端上的本機 commit 和變更都會遺失。</string>
+    <string name="dialog_force_push_msg">推送至 origin，並以你的分支覆寫遠端分支。遠端上有、但你本機沒有的 commit 都會遺失。</string>
+    <plurals name="toolbar_pull_count">
+        <item quantity="other">拉取，遠端有 %d 個新 commit</item>
+    </plurals>
+    <plurals name="toolbar_push_count">
+        <item quantity="other">推送，有 %d 個 commit 尚未推送</item>
+    </plurals>
+    <plurals name="toolbar_commit_count">
+        <item quantity="other">Commit，%d 個檔案已變更</item>
+    </plurals>
+    <string name="drawer_group_sync">同步</string>
+    <string name="drawer_group_changes">變更</string>
+    <string name="drawer_group_branches">分支</string>
+    <string name="drawer_group_files">檔案</string>
+    <string name="drawer_group_remotes">遠端</string>
+    <string name="drawer_group_repository">儲存庫</string>
+    <string name="menu_submodule_update">更新子模組</string>
+    <string name="menu_delete_repo">刪除儲存庫</string>
+</resources>
