@@ -360,9 +360,12 @@
 
     setActive(0);
 
-    /* Drive the phone from whichever panel is centered in the viewport */
+    /* Desktop: the phone is pinned, so drive it from whichever panel is centered.
+       Mobile: the phone is a static hero image, so just gently autoplay it instead. */
+    var desktop = window.matchMedia('(min-width: 861px)').matches;
     var panels = Array.prototype.slice.call(document.querySelectorAll('[data-shot]'));
-    if (panels.length && 'IntersectionObserver' in window) {
+
+    if (desktop && panels.length && 'IntersectionObserver' in window) {
       var visible = {};
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -381,6 +384,8 @@
         }
       }, { threshold: [0.25, 0.5, 0.75], rootMargin: '-15% 0px -35% 0px' });
       panels.forEach(function (p) { io.observe(p); });
+    } else if (!reduce) {
+      setInterval(function () { if (!manual) go((cur + 1) % slides.length); }, 3600);
     }
   })();
 </script>

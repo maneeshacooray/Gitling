@@ -234,17 +234,17 @@ code {
 .device-dots button[aria-current="true"] { background: var(--clay); width: 18px; border-radius: 4px; }
 
 @media (max-width: 860px) {
+  .showcase { padding-bottom: 1rem; }
   .showcase-grid { display: block; }
-  .showcase-media { position: sticky; top: 62px; max-width: 150px; margin: 0 auto 1.75rem; z-index: 1; }
-  .device { max-width: 150px; border-radius: 26px; }
-  .device-screen { border-radius: 20px; }
-  .device img { border-radius: 20px; }
-  .device-dots { bottom: -20px; }
-  .intro { padding-top: 0.5rem; text-align: center; }
+  /* No sticky on a single column: a pinned phone would overlap the full-width text. */
+  .showcase-media { position: static; max-width: 210px; margin: 0.5rem auto 2.5rem; }
+  .device { max-width: 210px; }
+  .device-dots { bottom: -22px; }
+  .intro { padding-top: 0.25rem; text-align: center; }
   .intro .eyebrow { margin-inline: auto; }
   .intro .tagline, .intro .lede { max-width: none; margin-inline: auto; }
   .cta-row { justify-content: center; }
-  .tour-step { min-height: auto; padding-block: 1.6rem; text-align: center; }
+  .tour-step { min-height: auto; padding-block: 1.75rem; }
   .tour-step p { max-width: none; }
 }
 
