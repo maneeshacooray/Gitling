@@ -5,6 +5,12 @@ in-app "What's New" history (`app/src/main/java/com/manichord/mgit/whatsnew/What
 and the per-release notes under `fastlane/metadata/android/en-US/changelogs/`; update this file
 as part of cutting each release (see `docs/agents/release-process.md`).
 
+## 1.0.68 - 2026-12-21
+- Clone repositories from nostr:// addresses (Nostr NIP-34).
+- Clone from Git servers on your local network on Android 17, which now blocks local connections unless you grant a new permission.
+- Added Traditional Chinese (Taiwan) translation.
+- Long file names in the Files list now wrap instead of being cut off.
+
 ## 1.0.67 - 2026-11-27
 - Connect to servers with self-signed or untrusted HTTPS certificates, after confirming you trust them.
 - Clearer message when cloning a SHA-256 repository, instead of a confusing error.

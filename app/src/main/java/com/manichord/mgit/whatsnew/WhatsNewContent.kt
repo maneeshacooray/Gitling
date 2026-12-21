@@ -13,6 +13,16 @@ data class WhatsNewEntry(
 object WhatsNewContent {
     val entries = listOf(
         WhatsNewEntry(
+            versionCode = 71,
+            versionName = "1.0.68",
+            highlights = listOf(
+                "Clone repositories from nostr:// addresses (Nostr NIP-34)",
+                "Clone from Git servers on your local network on Android 17, which now blocks local connections unless you grant a new permission",
+                "Added Traditional Chinese (Taiwan) translation",
+                "Long file names in the Files list now wrap instead of being cut off"
+            )
+        ),
+        WhatsNewEntry(
             versionCode = 70,
             versionName = "1.0.67",
             highlights = listOf(

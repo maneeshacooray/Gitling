@@ -20,6 +20,7 @@ image-loader = "1.9.5"
 secure-preferences = "0.1.7"
 conscrypt = "2.7.0"
 bcprov = "1.80"
+okhttp = "4.12.0"
 acra = "5.13.1"
 stetho = "1.6.0"
 junit = "4.13.2"
@@ -65,6 +66,7 @@ jsch = { group = "com.github.mwiede", name = "jsch", version.ref = "jsch" }
 jgit-core = { group = "org.eclipse.jgit", name = "org.eclipse.jgit", version.ref = "jgit" }
 jgit-ssh-jsch = { group = "org.eclipse.jgit", name = "org.eclipse.jgit.ssh.jsch", version.ref = "jgit" }
 conscrypt = { group = "org.conscrypt", name = "conscrypt-android", version.ref = "conscrypt" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 bcprov = { group = "org.bouncycastle", name = "bcprov-jdk18on", version.ref = "bcprov" }
 
 # Utils

@@ -182,8 +182,8 @@ android {
         applicationId = "com.maneeshacooray.gitling"
         minSdk = 23
         targetSdk = 37
-        versionCode = 70
-        versionName = "1.0.67"
+        versionCode = 71
+        versionName = "1.0.68"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
@@ -332,6 +332,9 @@ dependencies {
     implementation(libs.secure.preferences)
     implementation(libs.conscrypt)
     implementation(libs.bcprov)
+
+    // Nostr relay WebSocket + NIP-05 lookups for ngit/NIP-34 clone support (#133)
+    implementation(libs.okhttp)
 
     implementation(libs.acra.mail)
     implementation(libs.acra.dialog)
