@@ -39,8 +39,11 @@ jobs:
             -Pkeystore="$RUNNER_TEMP/release.jks" \
             -Pstore_password="$KEYSTORE_PASSWORD"
 
+      - name: Rename APK for release
+        run: cp app/build/outputs/apk/release/app-release.apk "Gitling-${{ github.ref_name }}.apk"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: app/build/outputs/apk/release/app-release.apk
+          files: Gitling-${{ github.ref_name }}.apk
