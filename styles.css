@@ -164,9 +164,16 @@ code {
     radial-gradient(1100px 520px at 78% -8%, var(--clay-tint), transparent 60%),
     radial-gradient(760px 420px at 6% 6%, color-mix(in srgb, var(--bg-warm) 70%, transparent), transparent 58%);
 }
-.showcase-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-.showcase-media { position: sticky; top: 88px; justify-self: center; }
-.showcase-content { min-width: 0; }
+.showcase-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-areas: "media intro" "media steps";
+  column-gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.intro { grid-area: intro; }
+.showcase-media { grid-area: media; position: sticky; top: 88px; align-self: start; justify-self: center; }
+.showcase-steps { grid-area: steps; min-width: 0; }
 
 .intro { padding-top: clamp(0.5rem, 3vw, 2rem); padding-bottom: 1.5rem; }
 .eyebrow {
@@ -398,14 +405,11 @@ section[id], header[id] { scroll-margin-top: 84px; }
 @media (max-width: 480px) {
   body { font-size: 16px; }
   .container { padding-inline: 18px; }
-  .hero { padding-block: 2.5rem 2rem; }
-  .hero h1 { font-size: 2.3rem; }
   .announce .container { padding-block: 0.55rem; font-size: 0.82rem; }
-  .device { max-width: 210px; }
+  .intro h1 { font-size: 2.2rem; }
   .section-head h2 { font-size: 1.9rem; }
   .closing h2 { font-size: 2.1rem; }
   .cta-row { width: 100%; }
   .cta-row .btn { flex: 1 1 auto; }
-  .feature-card, .step, .dist-card, .urls { padding: 1.3rem; }
-  .shot { width: 78vw; max-width: 280px; }
+  .step, .dist-card, .urls { padding: 1.3rem; }
 }
