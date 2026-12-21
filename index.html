@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gitling — Git client for Android</title>
-<meta name="description" content="Gitling is a Git client for Android, built with Jetpack Compose and Material 3 Expressive. Open source, GPLv3, no tracking.">
+<meta name="claude:search" content="Marketing landing page for Gitling, a free and open-source Git client for Android. A phone mockup stays pinned while you scroll and its screen changes to match each feature; visitors read features, follow setup steps, browse an FAQ, and download from GitHub, F-Droid or Google Play. Warm ivory design with green brand accents and serif headings.">
+<meta name="description" content="Gitling is a free, open-source Git client for Android, built with Jetpack Compose and Material 3 Expressive. Clone, commit, browse history and more. GPLv3, no tracking.">
 <meta name="theme-color" content="#1B5E3A">
+<meta name="color-scheme" content="light">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
@@ -14,215 +16,280 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maneeshacooray.github.io/Gitling/">
 <meta property="og:title" content="Gitling — Git client for Android">
-<meta property="og:description" content="Git client built with Jetpack Compose and Material 3 Expressive. Open source, GPLv3, no tracking.">
+<meta property="og:description" content="A real Git client for Android. Built with Jetpack Compose and Material 3 Expressive. Open source, GPLv3, no tracking.">
 <meta property="og:image" content="https://maneeshacooray.github.io/Gitling/assets/feature.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gitling — Git client for Android">
-<meta name="twitter:description" content="Git client built with Jetpack Compose and Material 3 Expressive.">
+<meta name="twitter:description" content="A real Git client for Android, built with Jetpack Compose and Material 3 Expressive.">
 <meta name="twitter:image" content="https://maneeshacooray.github.io/Gitling/assets/feature.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,380;9..144,430;9..144,480;9..144,560&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
+<div class="announce">
+  <div class="container">
+    <span class="tag">New</span>
+    <span>Gitling v1.0.68 adds <code>nostr://</code> cloning, local-network support on Android&nbsp;17, and Traditional Chinese.</span>
+    <a href="https://github.com/maneeshacooray/Gitling/releases/latest">See what's new</a>
+  </div>
+</div>
+
 <nav class="site-nav">
   <div class="container">
     <a class="brand" href="#main">
-      <img src="favicon.svg" alt="" width="28" height="28">
+      <img src="favicon.svg" alt="" width="30" height="30">
       Gitling
     </a>
     <ul class="nav-links">
-      <li><a href="#features"><span class="nav-text">Features</span></a></li>
-      <li><a href="#screenshots"><span class="nav-text">Screenshots</span></a></li>
-      <li><a href="#getting-started"><span class="nav-text">Get started</span></a></li>
-      <li><a href="#download"><span class="nav-text">Download</span></a></li>
+      <li class="nav-section"><a href="#tour">Features</a></li>
+      <li class="nav-section"><a href="#getting-started">Get started</a></li>
       <li>
         <a class="icon-link" href="https://github.com/maneeshacooray/Gitling" aria-label="View source on GitHub">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         </a>
       </li>
+      <li class="nav-cta"><a class="btn btn-light btn-sm" href="#download">Download</a></li>
     </ul>
   </div>
 </nav>
 
 <main id="main">
 
-  <header class="hero">
-    <div class="container">
-      <span class="badge">Open source · GPLv3</span>
-      <img class="hero-icon" src="favicon.svg" alt="" width="96" height="96">
-      <h1>Gitling</h1>
-      <p class="tagline">Git client built with Jetpack Compose and Material 3 Expressive</p>
-      <p class="lede">It's a fork of <a href="https://github.com/maks/MGit">MGit</a> (itself a continuation of <a href="https://github.com/sheimi/SGit">SGit</a>), modernized with a current Android toolchain, a from-scratch Compose UI, one-tap GitHub sign-in, and a new identity.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/maneeshacooray/Gitling/releases">Download APK</a>
-        <a class="btn btn-outline" href="https://github.com/maneeshacooray/Gitling">View on GitHub</a>
-      </div>
-    </div>
-  </header>
+  <!-- Sticky-phone product tour: the phone stays pinned while the panels scroll, and its screen follows each one -->
+  <section id="tour" class="showcase">
+    <div class="container showcase-grid">
 
-  <section class="distribution">
-    <div class="container dist-grid">
-      <div class="dist-card featured">
-        <h3>GitHub Releases</h3>
-        <p>Direct download, always available</p>
-        <a class="btn btn-primary-on-light" href="https://github.com/maneeshacooray/Gitling/releases">Download APK</a>
+      <div class="showcase-media">
+        <div class="device">
+          <div class="device-screen">
+            <div class="device-reel" data-reel tabindex="0" aria-label="Gitling app screenshots, swipe to browse">
+              <img src="assets/screenshots/repo_list.png" alt="Gitling repository list" width="280" height="606" loading="eager">
+              <img src="assets/screenshots/status_screen.png" alt="Gitling status screen with stage and unstage all" width="280" height="606" loading="lazy">
+              <img src="assets/screenshots/commit_graph.png" alt="Gitling commit graph with branch labels" width="280" height="606" loading="lazy">
+              <img src="assets/screenshots/console_tab.png" alt="Gitling git command console" width="280" height="606" loading="lazy">
+              <img src="assets/screenshots/settings.png" alt="Gitling settings and accounts" width="280" height="606" loading="lazy">
+            </div>
+          </div>
+          <div class="device-dots" data-dots aria-label="Choose screen"></div>
+        </div>
       </div>
-      <div class="dist-card">
-        <h3>F-Droid</h3>
-        <p>Recently added — may take a day to appear after the latest build</p>
-        <a class="btn btn-outline-on-light" href="https://f-droid.org/packages/com.maneeshacooray.gitling/">View on F-Droid</a>
+
+      <div class="showcase-content">
+        <div class="intro" data-shot="0">
+          <span class="eyebrow">Open source · GPLv3 · No tracking</span>
+          <h1>A real Git client for Android</h1>
+          <p class="tagline">Clone, commit, branch and browse history, right from your phone.</p>
+          <p class="lede">Built from scratch with Jetpack Compose and Material 3 Expressive. A modern take on <a href="https://github.com/maks/MGit">MGit</a> (itself a continuation of <a href="https://github.com/sheimi/SGit">SGit</a>), with one-tap GitHub sign-in, self-hosted server support, and a full branch graph.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#download"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m8 11 4 4 4-4"/><path d="M5 20h14"/></svg>Download APK</a>
+            <a class="btn btn-outline" href="https://github.com/maneeshacooray/Gitling"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+          </div>
+          <p class="hero-note">On <a href="https://github.com/maneeshacooray/Gitling/releases">GitHub</a>, <a href="https://f-droid.org/packages/com.maneeshacooray.gitling/">F-Droid</a> and <a href="https://play.google.com/store/apps/details?id=com.maneeshacooray.gitling">Google Play</a>.</p>
+        </div>
+
+        <div class="tour-step" data-shot="1">
+          <p class="kicker">The whole workflow</p>
+          <h2>Everything Git, done locally</h2>
+          <p>Clone, init and delete repos. Stage, commit, branch, merge, rebase, cherry-pick and stash. Stage-all and unstage-all in a tap, plus submodule init and update. The real work runs on-device with JGit, not a remote service.</p>
+        </div>
+
+        <div class="tour-step" data-shot="2">
+          <p class="kicker">History</p>
+          <h2>See how your code moved</h2>
+          <p>A full branch and merge graph with lazygit-style lanes and inline branch, tag and HEAD labels. Diff between any two commits, and blame to see which commit last touched each line.</p>
+        </div>
+
+        <div class="tour-step" data-shot="3">
+          <p class="kicker">Console</p>
+          <h2>Drop to the command line</h2>
+          <p>Run <code>status</code>, <code>log</code>, <code>diff</code>, <code>branch</code> and <code>stash</code> straight from the Console tab when you want commands instead of taps.</p>
+        </div>
+
+        <div class="tour-step" data-shot="4">
+          <p class="kicker">Connect &amp; personalize</p>
+          <h2>Your hosts, your look</h2>
+          <p>One-tap Connect with GitHub, self-hosted Forgejo and Gitea, or any host over HTTPS and SSH. Material 3 Expressive throughout, light and dark that follows the system or your wallpaper, and a home-screen status widget.</p>
+        </div>
       </div>
-      <div class="dist-card">
-        <h3>Google Play</h3>
-        <p>Now available in production</p>
-        <a class="btn btn-outline-on-light" href="https://play.google.com/store/apps/details?id=com.maneeshacooray.gitling">View on Google Play</a>
+
+    </div>
+  </section>
+
+  <section class="section-warm">
+    <div class="container" style="text-align:center">
+      <p class="kicker">Works with your hosts</p>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1.8rem">Bring your own Git server</h2>
+      <div class="hosts">
+        <span class="host-chip">GitHub</span>
+        <span class="host-chip">Forgejo</span>
+        <span class="host-chip">Gitea</span>
+        <span class="host-chip">Any SSH host</span>
+        <span class="host-chip">Any HTTPS host</span>
+        <span class="host-chip"><code>nostr://</code></span>
       </div>
     </div>
   </section>
 
-  <section id="features" class="features">
+  <section class="capabilities">
     <div class="container">
-      <p class="kicker">Why Gitling</p>
-      <h2>Features</h2>
-      <div class="features-grid">
-        <div class="feature-item"><span class="check">✓</span><span>Clone, create, and delete local repositories</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Pull, Commit and Push one tap away on the repo screen, with counts of what's waiting: commits to pull, commits to push and changed files</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Material 3 Expressive design: a header that collapses as you scroll, grouped operations and settings, and a colored badge for each repo</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>One-tap Connect with GitHub (OAuth Device Flow) — no manual token/password handling for GitHub remotes</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Self-hosted Forgejo and Gitea support — add a Custom account with your instance URL</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>HTTP/HTTPS/SSH, including SSH with private-key passphrase</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Username/password and personal access token authentication for any Git host</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Full branch/merge commit graph with lazygit-style lane visualization and inline branch/tag/HEAD labels</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Browse files and commit history, <code>git diff</code> between commits</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>File blame view — see which commit last touched each line</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Git command console — run <code>status</code>, <code>log</code>, <code>diff</code>, <code>branch</code>, <code>stash</code> directly from the Console tab</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Checkout, create, and merge local/remote branches and tags</span></div>
-        <div class="feature-item"><span class="check">✓</span><span><code>git status</code>, staging, <code>git rebase</code>, <code>git cherry-pick</code>, <code>git checkout &lt;file&gt;</code></span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Stage All / Unstage All — bulk-stage or unstage every file from the Status screen in one tap</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Submodule init and update</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Search across repos, commit history, and file tree</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Pin repositories and tag them with custom labels — filter by label from the repo list</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Home screen widget showing repo status and dirty/clean indicator</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Private key generation and management</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Import an existing repository from device storage</span></div>
-        <div class="feature-item"><span class="check">✓</span><span>Light/dark mode that follows the system, with a choice between a fixed brand color or wallpaper-based Material You dynamic color</span></div>
+      <div class="section-head">
+        <p class="kicker">The full list</p>
+        <h2>Everything it does</h2>
       </div>
-      <p class="features-note">Gitling doesn't include an internal text editor — to edit files, you'll need an editor app installed that supports opening files via Android's File Provider mechanism (most code/text editor apps do).</p>
-    </div>
-  </section>
-
-  <section id="screenshots" class="screenshots">
-    <div class="container">
-      <p class="kicker">Screenshots</p>
-      <h2>See it in action</h2>
-      <div class="screenshot-row">
-        <figure class="screenshot-card">
-          <a href="assets/screenshots/repo_list.png"><img src="assets/screenshots/repo_list.png" alt="Repository list" loading="lazy"></a>
-          <figcaption>Repository list</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <a href="assets/screenshots/commit_graph.png"><img src="assets/screenshots/commit_graph.png" alt="Commit graph with branch labels" loading="lazy"></a>
-          <figcaption>Commit graph</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <a href="assets/screenshots/console_tab.png"><img src="assets/screenshots/console_tab.png" alt="Git command console" loading="lazy"></a>
-          <figcaption>Git console</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <a href="assets/screenshots/status_screen.png"><img src="assets/screenshots/status_screen.png" alt="Status screen with stage all and unstage all" loading="lazy"></a>
-          <figcaption>Status — stage/unstage all</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <a href="assets/screenshots/file_viewer.png"><img src="assets/screenshots/file_viewer.png" alt="File viewer with syntax highlighting" loading="lazy"></a>
-          <figcaption>File viewer</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <a href="assets/screenshots/file_blame.png"><img src="assets/screenshots/file_blame.png" alt="Blame view" loading="lazy"></a>
-          <figcaption>Blame view</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <a href="assets/screenshots/commit_diff.png"><img src="assets/screenshots/commit_diff.png" alt="Commit diff view" loading="lazy"></a>
-          <figcaption>Commit diff</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <a href="assets/screenshots/settings.png"><img src="assets/screenshots/settings.png" alt="Settings" loading="lazy"></a>
-          <figcaption>Settings</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="getting-started" class="getting-started">
-    <div class="container">
-      <p class="kicker">Quick start</p>
-      <h2>Getting started</h2>
-
-      <h3>Clone a remote repository</h3>
-      <ol>
-        <li>Tap the <code>+</code> button to add a new repository</li>
-        <li>Enter the remote URL (see formats below)</li>
-        <li>Enter a local repository name — this is <strong>not</strong> the full path; Gitling stores all repositories under a common root directory (changeable in Settings)</li>
-        <li>Tap <code>Clone</code></li>
-        <li>If required, you'll be prompted for credentials — or connect your GitHub account once in Settings to skip this for GitHub remotes</li>
-      </ol>
-
-      <h3>Create a local repository</h3>
-      <ol>
-        <li>Tap the <code>+</code> button to add a new repository</li>
-        <li>Choose <code>Init Local</code> to create a local repository</li>
-        <li>Enter a name when prompted</li>
-      </ol>
-
-      <h3>Self-hosted Forgejo / Gitea</h3>
-      <ol>
-        <li>Go to <strong>Settings → Accounts</strong> and tap <strong>Add account</strong></li>
-        <li>Choose <strong>Custom</strong> as the account type</li>
-        <li>Enter your username, a personal access token, and your instance URL (e.g. <code>https://forgejo.example.com</code>)</li>
-        <li>Credentials are applied automatically on clone, fetch, and pull from that host</li>
-      </ol>
-
-      <h3>URL formats</h3>
-      <p><strong>SSH</strong></p>
-      <ul>
-        <li>Standard port (22): <code>ssh://username@server_name/path/to/repo</code></li>
-        <li>Non-standard port: <code>ssh://username@server_name:port/path/to/repo</code></li>
-        <li>A username is required.</li>
+      <ul class="cap-list">
+        <li><span class="check" aria-hidden="true">✓</span><span>Clone, create, and delete local repositories</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>One-tap Connect with GitHub (OAuth Device Flow)</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Self-hosted Forgejo and Gitea via a Custom account</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>HTTP, HTTPS and SSH, including SSH key passphrases</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Username/password and personal access token auth</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Clone from <code>nostr://</code> repository addresses (NIP-34)</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Full branch/merge commit graph with inline labels</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Browse files and history, <code>git diff</code> between commits</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>File blame view, line by line</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Git console: <code>status</code>, <code>log</code>, <code>diff</code>, <code>branch</code>, <code>stash</code></span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Checkout, create and merge branches and tags</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Staging, <code>rebase</code>, <code>cherry-pick</code>, <code>checkout &lt;file&gt;</code></span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Stage All / Unstage All in one tap</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Submodule init and update</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Search across repos, history and the file tree</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Pin repos and tag them with custom labels</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Home-screen widget with a dirty/clean indicator</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Private key generation and management</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Import an existing repository from device storage</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Material You dynamic color, light and dark</span></li>
       </ul>
-      <p><strong>HTTP(S)</strong></p>
-      <ul>
-        <li><code>https://server_name/path/to/repo</code></li>
-      </ul>
+      <p class="cap-note">Gitling doesn't include an internal text editor. To edit files, use an editor app that can open files via Android's File Provider mechanism (most code and text editors do).</p>
     </div>
   </section>
 
-  <section id="download" class="download-band">
+  <section id="getting-started" class="section-warm">
     <div class="container">
-      <p class="kicker">Download</p>
-      <h2>Get Gitling</h2>
+      <div class="section-head">
+        <p class="kicker">Quick start</p>
+        <h2>Getting started</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Clone a remote repo</h3>
+          <ol>
+            <li>Tap <code>+</code> to add a repository</li>
+            <li>Enter the remote URL (formats below)</li>
+            <li>Enter a local name (repos live under a common root you can change in Settings)</li>
+            <li>Tap <code>Clone</code></li>
+            <li>Enter credentials if asked, or connect GitHub once in Settings to skip that for GitHub remotes</li>
+          </ol>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Create a local repo</h3>
+          <ol>
+            <li>Tap <code>+</code> to add a repository</li>
+            <li>Choose <code>Init Local</code></li>
+            <li>Enter a name when prompted</li>
+          </ol>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Self-hosted Forgejo / Gitea</h3>
+          <ol>
+            <li>Open <strong>Settings → Accounts</strong> and tap <strong>Add account</strong></li>
+            <li>Choose <strong>Custom</strong> as the type</li>
+            <li>Enter your username, a personal access token, and your instance URL (e.g. <code>https://forgejo.example.com</code>)</li>
+            <li>Credentials apply automatically on clone, fetch and pull from that host</li>
+          </ol>
+        </div>
+      </div>
+      <div class="urls">
+        <h3>URL formats</h3>
+        <p>SSH</p>
+        <ul>
+          <li>Standard port (22): <code>ssh://username@server_name/path/to/repo</code></li>
+          <li>Non-standard port: <code>ssh://username@server_name:port/path/to/repo</code></li>
+          <li>A username is required.</li>
+        </ul>
+        <p>HTTP(S)</p>
+        <ul>
+          <li><code>https://server_name/path/to/repo</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="download">
+    <div class="container">
+      <div class="section-head center">
+        <p class="kicker">Download</p>
+        <h2>Get Gitling</h2>
+        <p>Free and open source. Pick wherever you prefer to install from.</p>
+      </div>
       <div class="dist-grid">
         <div class="dist-card featured">
           <h3>GitHub Releases</h3>
-          <p>Direct download, always available</p>
-          <a class="btn btn-primary" href="https://github.com/maneeshacooray/Gitling/releases">Download APK</a>
+          <p>Direct APK download, always the latest build.</p>
+          <a class="btn btn-primary" href="https://github.com/maneeshacooray/Gitling/releases"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m8 11 4 4 4-4"/><path d="M5 20h14"/></svg>Download APK</a>
         </div>
         <div class="dist-card">
           <h3>F-Droid</h3>
-          <p>Recently added — may take a day to appear after the latest build</p>
-          <a class="btn btn-outline" href="https://f-droid.org/packages/com.maneeshacooray.gitling/">View on F-Droid</a>
+          <p>From the open-source app catalog. May lag a day behind a new release.</p>
+          <a class="btn btn-light" href="https://f-droid.org/packages/com.maneeshacooray.gitling/">View on F-Droid</a>
         </div>
         <div class="dist-card">
           <h3>Google Play</h3>
-          <p>Now available in production</p>
-          <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.maneeshacooray.gitling">View on Google Play</a>
+          <p>Available in production on the Play Store.</p>
+          <a class="btn btn-light" href="https://play.google.com/store/apps/details?id=com.maneeshacooray.gitling">View on Google Play</a>
         </div>
       </div>
-      <p><a class="muted-link" href="https://github.com/maneeshacooray/Gitling/issues">Found a bug? Open an issue</a></p>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="kicker">FAQ</p>
+        <h2>Questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Is Gitling free?</summary>
+          <p>Yes. Gitling is free and open source under the GPLv3 license. No ads, no in-app purchases, no tracking.</p>
+        </details>
+        <details>
+          <summary>Does it track me or collect data?</summary>
+          <p>No analytics and no tracking. The app talks only to the Git hosts you connect to. See the <a href="privacy.html">privacy policy</a> for details.</p>
+        </details>
+        <details>
+          <summary>Does it need root?</summary>
+          <p>No. Gitling works on a stock, unrooted device. Git operations run locally using the JGit library.</p>
+        </details>
+        <details>
+          <summary>Can I use my own / self-hosted server?</summary>
+          <p>Yes. Add a Custom account for Forgejo or Gitea with your instance URL, or connect to any Git host over HTTPS or SSH.</p>
+        </details>
+        <details>
+          <summary>Can I edit files inside the app?</summary>
+          <p>There's no built-in text editor. Open a file in your preferred editor app through Android's File Provider, edit there, and the changes show up in Gitling's status.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark closing">
+    <div class="container">
+      <h2>Put Git in your pocket</h2>
+      <p>Clone your first repository in under a minute.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/maneeshacooray/Gitling/releases"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m8 11 4 4 4-4"/><path d="M5 20h14"/></svg>Download APK</a>
+        <a class="btn btn-light" href="https://github.com/maneeshacooray/Gitling"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
+      </div>
     </div>
   </section>
 
@@ -230,8 +297,8 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>GPLv3 — see <a href="https://github.com/maneeshacooray/Gitling/blob/master/LICENSE">LICENSE</a>.</p>
-    <p>This project is a fork of <a href="https://github.com/maks/MGit">MGit</a>, itself a fork of <a href="https://github.com/sheimi/SGit">SGit</a>. Credit to both for the original implementation this continues to build on.</p>
+    <p>GPLv3 — see the <a href="https://github.com/maneeshacooray/Gitling/blob/master/LICENSE">LICENSE</a>.</p>
+    <p>A fork of <a href="https://github.com/maks/MGit">MGit</a>, itself a fork of <a href="https://github.com/sheimi/SGit">SGit</a>. Credit to both for the original implementation this builds on.</p>
     <p>Default typeface <a href="https://github.com/tokotype/PlusJakartaSans">Plus Jakarta Sans</a> (OFL-1.1). <a href="https://github.com/rsms/inter">Inter</a> and <a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a> available as alternatives, both also OFL-1.1.</p>
     <ul class="footer-links">
       <li><a href="https://github.com/maneeshacooray/Gitling">Source</a></li>
@@ -241,6 +308,82 @@
     </ul>
   </div>
 </footer>
+
+<script>
+  /* Sticky hero phone: scroll-synced to the panels, with swipe, dots and arrow keys */
+  (function () {
+    var reel = document.querySelector('[data-reel]');
+    var dotsWrap = document.querySelector('[data-dots]');
+    if (!reel) return;
+    var slides = Array.prototype.slice.call(reel.querySelectorAll('img'));
+    if (slides.length < 2) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur = 0, raf = null, manual = false, manualT = null;
+
+    var dots = slides.map(function (_, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Show screen ' + (i + 1));
+      b.addEventListener('click', function () { lockManual(); go(i); });
+      dotsWrap.appendChild(b);
+      return b;
+    });
+
+    function setActive(i) {
+      cur = i;
+      dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    }
+    function go(i) {
+      reel.scrollTo({ left: reel.clientWidth * i, behavior: reduce ? 'auto' : 'smooth' });
+      setActive(i);
+    }
+    function lockManual() {
+      manual = true;
+      clearTimeout(manualT);
+      manualT = setTimeout(function () { manual = false; }, 5000);
+    }
+
+    reel.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var i = Math.round(reel.scrollLeft / reel.clientWidth);
+        if (i !== cur && i >= 0 && i < slides.length) setActive(i);
+      });
+    });
+    reel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); lockManual(); go((cur - 1 + slides.length) % slides.length); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); lockManual(); go((cur + 1) % slides.length); }
+    });
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) {
+      reel.addEventListener(ev, lockManual, { passive: true });
+    });
+
+    setActive(0);
+
+    /* Drive the phone from whichever panel is centered in the viewport */
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-shot]'));
+    if (panels.length && 'IntersectionObserver' in window) {
+      var visible = {};
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var idx = e.target.getAttribute('data-shot');
+          if (e.isIntersecting) visible[idx] = e.intersectionRatio;
+          else delete visible[idx];
+        });
+        if (manual) return;
+        var best = null, ratio = -1;
+        Object.keys(visible).forEach(function (k) {
+          if (visible[k] > ratio) { ratio = visible[k]; best = k; }
+        });
+        if (best !== null) {
+          var i = parseInt(best, 10) || 0;
+          if (i !== cur) go(i);
+        }
+      }, { threshold: [0.25, 0.5, 0.75], rootMargin: '-15% 0px -35% 0px' });
+      panels.forEach(function (p) { io.observe(p); });
+    }
+  })();
+</script>
 
 </body>
 </html>
