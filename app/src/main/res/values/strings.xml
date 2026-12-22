@@ -118,6 +118,14 @@
     <string name="dialog_prompt_for_password_title">Needs Authentication</string>
     <string name="dialog_prompt_for_password_title_auth_fail">Authentication Failed</string>
     <string name="dialog_prompt_for_password_checkbox">Save username and password</string>
+    <string name="github_signin_title">Sign in to GitHub</string>
+    <string name="github_signin_message">GitHub no longer accepts your account password over HTTPS. Connect with GitHub to sign in through your browser, or enter a personal access token.</string>
+    <string name="github_signin_connect">Connect with GitHub</string>
+    <string name="github_signin_enter_token">Enter token</string>
+    <string name="github_signin_opening_browser">Opening your browser to connect GitHub…</string>
+    <string name="github_signin_waiting">Finish signing in in your browser, then come back.</string>
+    <string name="github_signin_waiting_code">Enter code %1$s in your browser to finish signing in.</string>
+    <string name="github_signin_connected">Connected as %1$s. Retrying…</string>
     <string name="dialog_title_you_want_to">You want to …</string>
     <string name="dialog_create_branch_title">Create new branch</string>
     <string name="dialog_create_branch_hint">Branch Name</string>
