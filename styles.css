@@ -129,8 +129,16 @@ code {
 .nav-links { list-style: none; display: flex; align-items: center; gap: 1.6rem; margin: 0; padding: 0; }
 .nav-links a { color: var(--ink-soft); font-size: 0.95rem; font-weight: 500; }
 .nav-links a:hover { color: var(--ink); text-decoration: none; }
-.nav-links .icon-link { display: inline-flex; color: var(--ink-soft); }
+.nav-links .icon-link { display: inline-flex; align-items: center; color: var(--ink-soft); }
 .nav-links .icon-link svg { width: 20px; height: 20px; }
+.nav-links .gh-link { gap: 0.4rem; }
+.gh-stars {
+  display: inline-flex; align-items: center; gap: 0.22rem;
+  font-size: 0.85rem; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.gh-stars::before { content: "\2605"; color: #e0a106; font-size: 0.95em; }
+.gh-stars[hidden] { display: none; }
 .nav-cta { margin-left: 0.4rem; }
 @media (max-width: 760px) {
   .nav-section { display: none; }
