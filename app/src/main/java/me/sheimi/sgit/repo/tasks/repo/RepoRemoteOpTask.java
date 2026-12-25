@@ -32,5 +32,13 @@ public abstract class RepoRemoteOpTask extends RepoOpTask implements SheimiFragm
 
     }
 
+    /** Re-run this operation with a fresh task, without changing stored credentials. Used after the
+     * user connects a GitHub account via OAuth from the auth-failure prompt (#148): the account's
+     * token is then resolved automatically by {@link com.manichord.mgit.auth.RepoCredentials}. */
+    public void retry() {
+        mRepo.removeTask(this);
+        getNewTask().executeTask();
+    }
+
     public abstract RepoRemoteOpTask getNewTask();
 }

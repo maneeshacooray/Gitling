@@ -51,10 +51,15 @@ public abstract class RepoOpTask extends SheimiAsyncTask<Void, String, Boolean> 
         mIsTaskAdded = requiresExclusiveAccess ? repo.addTask(this) : true;
     }
 
+    /** Set once an auth-failure prompt (password/token entry, or GitHub sign-in #148) is being
+     * shown for this operation, so onPostExecute doesn't stack a generic error dialog on top of it
+     * -- the prompt already tells the user what went wrong and what to do about it. */
+    private boolean mAuthPromptShown = false;
+
     protected void onPostExecute(Boolean isSuccess) {
         super.onPostExecute(isSuccess);
         mRepo.removeTask(this);
-        if (!isSuccess && !isTaskCanceled()) {
+        if (!isSuccess && !isTaskCanceled() && !mAuthPromptShown) {
             if (mException == null) {
                 if (mErrorRes != 0) {
                     // showError takes the title first; passing mErrorRes first put the specific
@@ -188,13 +193,75 @@ public abstract class RepoOpTask extends SheimiAsyncTask<Void, String, Boolean> 
             return;
         }
 
+        // An auth prompt is about to be shown; keep onPostExecute from stacking a generic error
+        // dialog on top of it.
+        mAuthPromptShown = true;
+
         String errorInfo = null;
         if (msg.contains("Auth fail")) {
             errorInfo = BasicFunctions.getActiveActivity().getString(
                     R.string.dialog_prompt_for_password_title_auth_fail);
         }
-        BasicFunctions.getActiveActivity().promptForPassword(onPassEntered,
-                errorInfo);
+
+        final me.sheimi.android.activities.SheimiFragmentActivity activity =
+                BasicFunctions.getActiveActivity();
+        final String errorInfoFinal = errorInfo;
+
+        // On a github.com HTTPS remote with no connected GitHub account, offer OAuth sign-in
+        // instead of leaving the user to hunt for a Personal Access Token (#148). GitHub no longer
+        // accepts account passwords over HTTPS, so the token prompt alone is a dead end for most.
+        if (onPassEntered instanceof RepoRemoteOpTask && shouldOfferGitHubSignIn()) {
+            final RepoRemoteOpTask task = (RepoRemoteOpTask) onPassEntered;
+            com.manichord.mgit.auth.GitHubSignInPrompt.offer(
+                    activity,
+                    errorInfoFinal,
+                    new Runnable() {
+                        @Override
+                        public void run() {
+                            task.retry();
+                        }
+                    },
+                    new Runnable() {
+                        @Override
+                        public void run() {
+                            activity.promptForPassword(onPassEntered, errorInfoFinal);
+                        }
+                    });
+            return;
+        }
+
+        activity.promptForPassword(onPassEntered, errorInfoFinal);
+    }
+
+    /** True when the remote that just failed auth is a github.com HTTPS remote and no GitHub
+     * account is connected -- the case where OAuth sign-in (#148) is the right fix rather than a
+     * password/token prompt. SSH remotes and non-GitHub hosts keep the password path. */
+    private boolean shouldOfferGitHubSignIn() {
+        String url = mCredentialRemoteUrl;
+        if (url == null) {
+            return false;
+        }
+        String lower = url.toLowerCase(Locale.ROOT);
+        if (!lower.startsWith("http://") && !lower.startsWith("https://")) {
+            return false;
+        }
+        String host;
+        try {
+            host = new java.net.URI(url).getHost();
+        } catch (Exception e) {
+            return false;
+        }
+        if (host == null || !host.toLowerCase(Locale.ROOT).endsWith("github.com")) {
+            return false;
+        }
+        com.manichord.mgit.auth.AccountManager accountManager =
+                me.sheimi.sgit.MGitApplication.getContext().getAccountManager();
+        if (accountManager == null) {
+            return false;
+        }
+        // Already have a GitHub account but auth still failed? That's a token problem; let the
+        // password/token prompt handle it rather than looping the user back through OAuth.
+        return accountManager.findAccountForRemoteUrl(url) == null;
     }
 
     class BasicProgressMonitor implements ProgressMonitor {
