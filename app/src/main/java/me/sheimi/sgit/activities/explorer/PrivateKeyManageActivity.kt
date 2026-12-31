@@ -76,8 +76,17 @@ class PrivateKeyManageActivity(
             setCurrentDir(file)
             return
         }
+        openPublicKey(file)
+    }
+
+    private fun openPublicKey(file: File) {
+        val publicKey = PrivateKeyUtils.getPublicKeyEnsure(file)
+        if (publicKey == null) {
+            mainActivity.showToastMessage(R.string.error_public_key_unavailable)
+            return
+        }
         val intent = Intent(this, ViewFileActivity::class.java)
-        intent.putExtra(ViewFileActivity.TAG_FILE_NAME, PrivateKeyUtils.getPublicKeyEnsure(file).absolutePath)
+        intent.putExtra(ViewFileActivity.TAG_FILE_NAME, publicKey.absolutePath)
         intent.putExtra(ViewFileActivity.TAG_MODE, ViewFileActivity.TAG_MODE_SSH_KEY)
         startActivity(intent)
     }
@@ -149,14 +158,8 @@ class PrivateKeyManageActivity(
                 startActivity(intent)
             }
             ActionRow(getString(R.string.action_mode_show_public_key)) {
-                val intent = Intent(this@PrivateKeyManageActivity, ViewFileActivity::class.java)
-                intent.putExtra(
-                    ViewFileActivity.TAG_FILE_NAME,
-                    PrivateKeyUtils.getPublicKeyEnsure(file).absolutePath
-                )
-                intent.putExtra(ViewFileActivity.TAG_MODE, ViewFileActivity.TAG_MODE_SSH_KEY)
                 selectedFile = null
-                startActivity(intent)
+                openPublicKey(file)
             }
             ActionRow(getString(R.string.action_mode_edit_key_password)) {
                 val args = android.os.Bundle()

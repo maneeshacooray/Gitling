@@ -1,65 +1,80 @@
 package me.sheimi.sgit.ssh;
 
-import com.jcraft.jsch.JSch;
-import com.jcraft.jsch.JSchException;
-import com.jcraft.jsch.KeyPair;
-import com.jcraft.jsch.Session;
-import com.jcraft.jsch.UserInfo;
-
-import org.eclipse.jgit.internal.transport.ssh.jsch.CredentialsProviderUserInfo;
+import org.apache.sshd.common.util.io.PathUtils;
+import org.eclipse.jgit.errors.TransportException;
 import org.eclipse.jgit.transport.CredentialsProvider;
-import org.eclipse.jgit.transport.ssh.jsch.JschConfigSessionFactory;
-import org.eclipse.jgit.transport.ssh.jsch.OpenSshConfig.Host;
+import org.eclipse.jgit.transport.RemoteSession;
+import org.eclipse.jgit.transport.SshSessionFactory;
+import org.eclipse.jgit.transport.URIish;
+import org.eclipse.jgit.transport.sshd.SshdSessionFactory;
+import org.eclipse.jgit.transport.sshd.SshdSessionFactoryBuilder;
 import org.eclipse.jgit.util.FS;
 
-import java.io.File;
-
 import me.sheimi.sgit.MGitApplication;
+import timber.log.Timber;
 
 /**
- * Custom config for Jsch, including using user-provided private keys
+ * SSH transport for JGit backed by Apache MINA SSHD (JGit's {@code ssh.apache} module).
+ *
+ * <p>Host keys are checked through {@link HostKeyDatabase}: unknown keys are shown to the user
+ * as fingerprints before being trusted, and a changed key is rejected unless the user explicitly
+ * trusts the new one.
  */
-public class SGitSessionFactory extends JschConfigSessionFactory {
+public class SGitSessionFactory extends SshSessionFactory {
 
-    @Override
-    protected void configure(Host host, Session session) {
-        session.setConfig("StrictHostKeyChecking", "no");
-        // keyboard-interactive too: some servers (PAM based, e.g. some Debian setups) only offer
-        // that for passwords
-        session.setConfig("PreferredAuthentications", "publickey,keyboard-interactive,password");
+    private final SshdSessionFactory delegate;
 
-        // Awful use of App singleton but not really any other way to get hold of a
-        // provider that needs
-        // to have been initialised with an Android context
-        UserInfo userInfo = new CredentialsProviderUserInfo(session, MGitApplication.getJschCredentialsProvider());
-        session.setUserInfo(userInfo);
-    }
-
-    /**
-     * The session {@link #configure} sets up can only answer key passphrases, so a server asking
-     * for a password got no answer and the clone failed with "Auth cancel" even after the user
-     * entered the username and password (#109). Here JGit hands over the git command's own
-     * credentials: answer passwords from those and passphrases as before.
-     */
-    @Override
-    public Session createSession(CredentialsProvider credentialsProvider, FS fs, String user,
-            String pass, String host, int port, Host hc) throws JSchException {
-        Session session = super.createSession(credentialsProvider, fs, user, pass, host, port, hc);
-        session.setUserInfo(new CredentialsProviderUserInfo(session,
-                new SshCredentialsProvider(credentialsProvider, MGitApplication.getJschCredentialsProvider())));
-        return session;
-    }
-
-    @Override
-    protected JSch createDefaultJSch(FS fs) throws JSchException {
-        JSch jsch = new JSch();
+    public SGitSessionFactory() {
         PrivateKeyUtils.migratePrivateKeys();
-        File sshDir = PrivateKeyUtils.getPrivateKeyFolder();
-        for (File file : sshDir.listFiles()) {
-            KeyPair kpair = KeyPair.load(jsch, file.getAbsolutePath());
-            jsch.addIdentity(file.getAbsolutePath());
-        }
-        return jsch;
+        // Android has no user.home; SSHD throws "No user home folder available" without this.
+        // (The GSS auth factory is replaced at build time; see app/build.gradle.kts.)
+        PathUtils.setUserHomeFolderResolver(
+                () -> MGitApplication.getContext().getFilesDir().toPath());
+        delegate = new SshdSessionFactoryBuilder()
+                .setHomeDirectory(MGitApplication.getContext().getFilesDir())
+                .setSshDirectory(PrivateKeyUtils.getPrivateKeyFolder())
+                // All key files in the app's key folder, not just OpenSSH's default names.
+                .setDefaultIdentities(ignored -> PrivateKeyUtils.getKeyPaths())
+                // keyboard-interactive too: some servers (PAM based, e.g. some Debian setups)
+                // only offer that for passwords
+                .setPreferredAuthentications("publickey,keyboard-interactive,password")
+                .setServerKeyDatabase((homeDir, sshDirectory) -> new HostKeyDatabase())
+                .build(null);
     }
 
+    @Override
+    public String getType() {
+        return delegate.getType();
+    }
+
+    @Override
+    public RemoteSession getSession(URIish uri, CredentialsProvider credentialsProvider,
+            FS fs, int tms) throws TransportException {
+        // Answer key passphrases from saved passphrases and passwords from the git command's own
+        // credentials (#109, #118).
+        CredentialsProvider wrapped = new SshCredentialsProvider(
+                credentialsProvider, MGitApplication.getSshCredentialsProvider());
+        try {
+            return delegate.getSession(uri, wrapped, fs, tms);
+        } catch (TransportException e) {
+            throw e;
+        } catch (Exception | LinkageError e) {
+            // LinkageError covers NoClassDefFoundError/ExceptionInInitializerError from
+            // optional Java SE APIs missing on Android, without swallowing OOM/StackOverflow.
+            // TransportGitSsh wraps any non-TransportException in the unhelpful
+            // "remote hung up unexpectedly", hiding the actual cause (missing class,
+            // key loading failure, host key rejection, ...). Re-throw as a
+            // TransportException so the real reason reaches the UI.
+            Timber.e(e, "SSH session setup failed for %s", uri);
+            Throwable root = e;
+            while (root.getCause() != null && root.getCause() != root) {
+                root = root.getCause();
+            }
+            String detail = root.getClass().getName()
+                    + (root.getMessage() == null ? "" : ": " + root.getMessage());
+            TransportException failure = new TransportException(uri, detail);
+            failure.initCause(e);
+            throw failure;
+        }
+    }
 }

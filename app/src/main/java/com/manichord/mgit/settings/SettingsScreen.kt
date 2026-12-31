@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.os.ConfigurationCompat
 import com.manichord.mgit.transport.SslTrustStore
+import me.sheimi.sgit.ssh.HostKeyDatabase
 import com.manichord.mgit.ui.theme.FontOption
 import com.manichord.mgit.update.UpdateCheckResult
 import me.sheimi.sgit.BuildConfig
@@ -189,6 +190,9 @@ fun SettingsScreen(
                         )
                     },
                     {
+                        SettingsTrustedSshHostsItem()
+                    },
+                    {
                         SettingsTrustedServersItem()
                     },
                     {
@@ -277,6 +281,88 @@ fun SettingsSwitchItem(
         },
         modifier = Modifier.clickable(enabled = enabled) { onCheckedChange(!checked) }
     )
+}
+
+/** Lists SSH hosts whose host-key fingerprints the user has confirmed, with revoke buttons. */
+@Composable
+fun SettingsTrustedSshHostsItem() {
+    var showDialog by remember { mutableStateOf(false) }
+    var hosts by remember { mutableStateOf(HostKeyDatabase.trustedHosts()) }
+    var pendingRemove by remember { mutableStateOf<String?>(null) }
+
+    ListItem(
+        colors = LocalSettingsItemColors.current ?: ListItemDefaults.colors(),
+        headlineContent = { Text(stringResource(R.string.preference_ssh_trusted_hosts)) },
+        supportingContent = { Text(stringResource(R.string.preference_ssh_trusted_hosts_summary)) },
+        leadingContent = { Icon(Icons.Default.Key, null) },
+        modifier = Modifier.clickable {
+            hosts = HostKeyDatabase.trustedHosts()
+            showDialog = true
+        }
+    )
+
+    if (showDialog) {
+        val removingHost = pendingRemove
+        if (removingHost == null) {
+            AlertDialog(
+                onDismissRequest = { showDialog = false },
+                title = { Text(stringResource(R.string.preference_ssh_trusted_hosts)) },
+                text = {
+                    if (hosts.isEmpty()) {
+                        Text(stringResource(R.string.preference_ssh_trusted_hosts_none))
+                    } else {
+                        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                            hosts.forEach { (host, fingerprints) ->
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(host)
+                                        Text(
+                                            fingerprints.joinToString("\n"),
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
+                                    IconButton(onClick = { pendingRemove = host }) {
+                                        Icon(
+                                            Icons.Default.Delete,
+                                            contentDescription = stringResource(R.string.label_delete)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(shapes = ButtonDefaults.shapes(), onClick = { showDialog = false }) {
+                        Text(stringResource(R.string.label_done))
+                    }
+                }
+            )
+        } else {
+            AlertDialog(
+                onDismissRequest = { pendingRemove = null },
+                title = { Text(stringResource(R.string.dialog_ssh_host_remove_title)) },
+                text = { Text(stringResource(R.string.dialog_ssh_host_remove_msg, removingHost)) },
+                confirmButton = {
+                    TextButton(shapes = ButtonDefaults.shapes(), onClick = {
+                        HostKeyDatabase.forget(removingHost)
+                        hosts = HostKeyDatabase.trustedHosts()
+                        pendingRemove = null
+                    }) {
+                        Text(stringResource(R.string.label_delete))
+                    }
+                },
+                dismissButton = {
+                    TextButton(shapes = ButtonDefaults.shapes(), onClick = { pendingRemove = null }) {
+                        Text(stringResource(R.string.label_cancel))
+                    }
+                }
+            )
+        }
+    }
 }
 
 /**

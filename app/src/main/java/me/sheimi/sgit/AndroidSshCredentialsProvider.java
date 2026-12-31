@@ -12,11 +12,11 @@ import timber.log.Timber;
  * ref: http://stackoverflow.com/a/15290861/85472
  */
 
-public class AndroidJschCredentialsProvider extends org.eclipse.jgit.transport.CredentialsProvider {
+public class AndroidSshCredentialsProvider extends org.eclipse.jgit.transport.CredentialsProvider {
 
     private final SecurePrefsHelper mSecPrefsHelper;
 
-    public AndroidJschCredentialsProvider(SecurePrefsHelper securePrefsHelper) {
+    public AndroidSshCredentialsProvider(SecurePrefsHelper securePrefsHelper) {
         mSecPrefsHelper = securePrefsHelper;
     }
 
@@ -27,6 +27,11 @@ public class AndroidJschCredentialsProvider extends org.eclipse.jgit.transport.C
 
     @Override
     public boolean supports(CredentialItem... items) {
+        for (CredentialItem item : items) {
+            if (!(item instanceof CredentialItem.StringType)) {
+                return false;
+            }
+        }
         return true;
     }
 
@@ -55,7 +60,13 @@ public class AndroidJschCredentialsProvider extends org.eclipse.jgit.transport.C
                 Timber.w("need credential for: %s ", item.getPromptText());
                 // the getPromptText() will be "Passphrase for /.../files/ssh/key_file_name_rsa"
                 String prompt = item.getPromptText();
-                String keyfileName = prompt.substring(prompt.lastIndexOf("/")+1, prompt.length());
+                if (prompt == null) {
+                    continue;
+                }
+                String keyfileName = prompt.substring(prompt.lastIndexOf('/') + 1);
+                if (keyfileName.isEmpty()) {
+                    continue;
+                }
                 String password = mSecPrefsHelper.get(keyfileName);
                 if (password != null) {
                     ((CredentialItem.StringType) item).setValue(password);

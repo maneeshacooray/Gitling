@@ -25,8 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
-import com.jcraft.jsch.JSch
-import com.jcraft.jsch.KeyPair
+import android.util.Base64
 import com.manichord.mgit.MainActivity
 import com.manichord.mgit.ui.components.onUserTextChange
 import com.manichord.mgit.ui.theme.AppTheme
@@ -34,11 +33,31 @@ import me.sheimi.android.views.SheimiDialogFragment
 import me.sheimi.sgit.R
 import me.sheimi.sgit.ssh.PrivateKeyUtils
 import org.acra.ktx.sendWithAcra
+import org.apache.sshd.common.config.keys.PublicKeyEntry
+import org.bouncycastle.crypto.generators.Ed25519KeyPairGenerator
+import org.bouncycastle.crypto.params.Ed25519KeyGenerationParameters
+import org.bouncycastle.crypto.params.Ed25519PublicKeyParameters
+import org.bouncycastle.crypto.util.OpenSSHPrivateKeyUtil
+import org.bouncycastle.crypto.util.PrivateKeyFactory
 import timber.log.Timber
+import java.io.ByteArrayOutputStream
+import java.io.DataOutputStream
 import java.io.File
 import java.io.FileOutputStream
+import java.security.AlgorithmParameterGenerator
+import java.security.KeyPairGenerator
+import java.security.SecureRandom
+import java.security.spec.DSAParameterSpec
+import java.security.spec.ECGenParameterSpec
 
 class PrivateKeyGenerate : SheimiDialogFragment() {
+
+    private enum class KeyType(val label: String) {
+        ED25519("Ed25519"),
+        ECDSA("ECDSA (P-256)"),
+        RSA("RSA"),
+        DSA("DSA")
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -51,7 +70,7 @@ class PrivateKeyGenerate : SheimiDialogFragment() {
             setContent {
                 val filename = rememberTextFieldState()
                 val keySize = rememberTextFieldState("4096")
-                var isDsa by remember { mutableStateOf(false) }
+                var keyType by remember { mutableStateOf(KeyType.ED25519) }
                 var errorRes by remember { mutableStateOf<Int?>(null) }
 
                 AppTheme {
@@ -71,27 +90,23 @@ class PrivateKeyGenerate : SheimiDialogFragment() {
                                 OutlinedTextField(
                                     state = keySize,
                                     label = { Text(stringResource(R.string.label_key_size)) },
-                                    lineLimits = TextFieldLineLimits.SingleLine
+                                    lineLimits = TextFieldLineLimits.SingleLine,
+                                    enabled = keyType == KeyType.RSA || keyType == KeyType.DSA
                                 )
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    RadioButton(
-                                        selected = !isDsa,
-                                        onClick = { isDsa = false }
-                                    )
-                                    Text(
-                                        "RSA",
-                                        modifier = Modifier.selectable(selected = !isDsa, onClick = { isDsa = false })
-                                    )
-                                }
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    RadioButton(
-                                        selected = isDsa,
-                                        onClick = { isDsa = true }
-                                    )
-                                    Text(
-                                        "DSA",
-                                        modifier = Modifier.selectable(selected = isDsa, onClick = { isDsa = true })
-                                    )
+                                KeyType.entries.forEach { type ->
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        RadioButton(
+                                            selected = keyType == type,
+                                            onClick = { keyType = type }
+                                        )
+                                        Text(
+                                            type.label,
+                                            modifier = Modifier.selectable(
+                                                selected = keyType == type,
+                                                onClick = { keyType = type }
+                                            )
+                                        )
+                                    }
                                 }
                             }
                         },
@@ -106,22 +121,23 @@ class PrivateKeyGenerate : SheimiDialogFragment() {
                                     newFilename.contains("/") -> {
                                         errorRes = R.string.alert_filename_format
                                     }
-                                    size < 1024 -> {
-                                        errorRes = R.string.alert_too_short_key_size
+                                    keyType == KeyType.RSA && (size < 1024 || size > 16384) -> {
+                                        errorRes = if (size < 1024) R.string.alert_too_short_key_size
+                                        else R.string.alert_too_long_key_size
                                     }
-                                    size > 16384 -> {
-                                        errorRes = R.string.alert_too_long_key_size
-                                    }
-                                    isDsa && size !in setOf(1024, 2048, 3072) -> {
+                                    keyType == KeyType.DSA && size !in setOf(1024, 2048, 3072) -> {
                                         errorRes = R.string.alert_dsa_key_size
                                     }
                                     File(PrivateKeyUtils.getPrivateKeyFolder(), newFilename).exists() -> {
                                         errorRes = R.string.alert_key_exists
                                     }
                                     else -> {
-                                        generateKey(newFilename, size, isDsa)
-                                        activity.refreshList()
-                                        dismiss()
+                                        if (generateKey(newFilename, keyType, size)) {
+                                            activity.refreshList()
+                                            dismiss()
+                                        } else {
+                                            errorRes = R.string.error_generate_key_failed
+                                        }
                                     }
                                 }
                             }) {
@@ -139,21 +155,89 @@ class PrivateKeyGenerate : SheimiDialogFragment() {
         }
     }
 
-    private fun generateKey(filename: String, keySize: Int, isDsa: Boolean) {
-        val type = if (isDsa) KeyPair.DSA else KeyPair.RSA
+    private fun generateKey(filename: String, type: KeyType, keySize: Int): Boolean {
         val newKey = File(PrivateKeyUtils.getPrivateKeyFolder(), filename)
         val newPubKey = File(PrivateKeyUtils.getPublicKeyFolder(), filename)
-        try {
-            val jsch = JSch()
-            val kpair = KeyPair.genKeyPair(jsch, type, keySize)
-            kpair.writePrivateKey(FileOutputStream(newKey))
-            kpair.writePublicKey(FileOutputStream(newPubKey), "mgit")
-            kpair.dispose()
+        return try {
+            val (privateBlob, publicLine) = when (type) {
+                KeyType.ED25519 -> {
+                    val generator = Ed25519KeyPairGenerator()
+                    generator.init(Ed25519KeyGenerationParameters(SecureRandom()))
+                    val keyPair = generator.generateKeyPair()
+                    val publicKey = keyPair.public as Ed25519PublicKeyParameters
+                    Pair(
+                        OpenSSHPrivateKeyUtil.encodePrivateKey(keyPair.private),
+                        publicKeyLine(publicKey)
+                    )
+                }
+                else -> {
+                    val keyPair = generateJcaKeyPair(type, keySize)
+                    Pair(
+                        OpenSSHPrivateKeyUtil.encodePrivateKey(
+                            PrivateKeyFactory.createKey(keyPair.private.encoded)
+                        ),
+                        PublicKeyEntry.toString(keyPair.public) + " mgit\n"
+                    )
+                }
+            }
+
+            val encoded = Base64.encodeToString(privateBlob, Base64.NO_WRAP)
+            FileOutputStream(newKey).use { out ->
+                out.write("-----BEGIN OPENSSH PRIVATE KEY-----\n".toByteArray(Charsets.US_ASCII))
+                encoded.chunked(70).forEach { line ->
+                    out.write((line + "\n").toByteArray(Charsets.US_ASCII))
+                }
+                out.write("-----END OPENSSH PRIVATE KEY-----\n".toByteArray(Charsets.US_ASCII))
+            }
+            FileOutputStream(newPubKey).use { out ->
+                out.write(publicLine.toByteArray(Charsets.US_ASCII))
+            }
+            true
         } catch (e: Exception) {
             Timber.e(e, "Failed to generate SSH key")
             RuntimeException("Failed to generate SSH key", e).sendWithAcra()
             newKey.delete()
             newPubKey.delete()
+            false
         }
+    }
+
+    private fun generateJcaKeyPair(type: KeyType, keySize: Int): java.security.KeyPair {
+        return when (type) {
+            KeyType.ECDSA -> {
+                val generator = KeyPairGenerator.getInstance("EC", "BC")
+                generator.initialize(ECGenParameterSpec("secp256r1"))
+                generator.generateKeyPair()
+            }
+            KeyType.RSA -> {
+                val generator = KeyPairGenerator.getInstance("RSA", "BC")
+                generator.initialize(keySize, SecureRandom())
+                generator.generateKeyPair()
+            }
+            KeyType.DSA -> {
+                val paramGenerator = AlgorithmParameterGenerator.getInstance("DSA", "BC")
+                paramGenerator.init(keySize, SecureRandom())
+                val params = paramGenerator.generateParameters()
+                    .getParameterSpec(DSAParameterSpec::class.java)
+                val generator = KeyPairGenerator.getInstance("DSA", "BC")
+                generator.initialize(params)
+                generator.generateKeyPair()
+            }
+            else -> throw IllegalArgumentException("Unsupported key type: $type")
+        }
+    }
+
+    private fun publicKeyLine(publicKey: Ed25519PublicKeyParameters): String {
+        val type = "ssh-ed25519".toByteArray(Charsets.US_ASCII)
+        val key = publicKey.encoded
+        val out = ByteArrayOutputStream()
+        DataOutputStream(out).use { data ->
+            data.writeInt(type.size)
+            data.write(type)
+            data.writeInt(key.size)
+            data.write(key)
+        }
+        val encoded = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+        return "ssh-ed25519 $encoded mgit\n"
     }
 }

@@ -5,6 +5,8 @@ import org.eclipse.jgit.transport.CredentialItem;
 import org.eclipse.jgit.transport.CredentialsProvider;
 import org.eclipse.jgit.transport.URIish;
 
+import java.util.Locale;
+
 /**
  * What an SSH session asks for, answered from the right place: passphrases for the app's
  * private keys from the saved passphrases ({@code keys}), and everything else (the password for
@@ -23,11 +25,21 @@ class SshCredentialsProvider extends CredentialsProvider {
 
     @Override
     public boolean isInteractive() {
-        return false;
+        // Apache MINA SSHD checks this before allowing keyboard-interactive auth; this wrapper
+        // can answer those prompts from the command's credentials and the saved key passphrases.
+        return true;
     }
 
     @Override
     public boolean supports(CredentialItem... items) {
+        for (CredentialItem item : items) {
+            if (item instanceof CredentialItem.StringType) {
+                continue;
+            }
+            if (command == null || !command.supports(item)) {
+                return false;
+            }
+        }
         return true;
     }
 
@@ -36,15 +48,14 @@ class SshCredentialsProvider extends CredentialsProvider {
         boolean filled = false;
         for (CredentialItem item : items) {
             if (isKeyPassphrase(item)) {
-                filled |= keys.get(uri, item);
+                if (keys != null) {
+                    filled |= keys.get(uri, item);
+                }
             } else if (item instanceof CredentialItem.StringType) {
-                // A keyboard-interactive prompt: jsch delivers the server's own prompt text (e.g.
-                // "Password:", or a PAM prompt) as a StringType. UsernamePasswordCredentialsProvider
-                // only answers a StringType whose text is exactly "Password: ", so servers that
-                // offer the password over keyboard-interactive and phrase the prompt differently
-                // (rsync.net, many PAM setups) got no answer and the clone failed with "Auth fail
-                // for methods ...,keyboard-interactive" even after the password was entered (#118).
-                // Answer such a prompt with the entered password.
+                // Keyboard-interactive prompts arrive as StringType with the server's own text
+                // (e.g. "Password:" or a PAM prompt). UsernamePasswordCredentialsProvider only
+                // answers exactly "Password: ", so phrase-different servers (rsync.net, PAM)
+                // failed with "Auth fail for methods ...,keyboard-interactive" (#118).
                 filled |= fillFromPassword(uri, (CredentialItem.StringType) item);
             } else if (command != null && command.supports(item)) {
                 filled |= command.get(uri, item);
@@ -71,10 +82,10 @@ class SshCredentialsProvider extends CredentialsProvider {
         }
     }
 
-    /** JSch asks for a key's passphrase with the prompt "Passphrase for <key file>". */
+    /** JGit asks for a key's passphrase with a prompt containing the key file path. */
     private static boolean isKeyPassphrase(CredentialItem item) {
         return item instanceof CredentialItem.StringType
                 && item.getPromptText() != null
-                && item.getPromptText().startsWith("Passphrase");
+                && item.getPromptText().toLowerCase(Locale.ROOT).contains("passphrase");
     }
 }
