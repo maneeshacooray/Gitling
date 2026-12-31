@@ -3,16 +3,21 @@
 package com.manichord.mgit.dialogs
 
 import androidx.compose.material3.ButtonDefaults
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import com.manichord.mgit.ui.theme.AppTheme
 import me.sheimi.android.views.SheimiDialogFragment
 import me.sheimi.sgit.BuildConfig
@@ -62,11 +67,22 @@ class ErrorDialog : SheimiDialogFragment() {
 
         return ComposeView(requireContext()).apply {
             setContent {
+                val context = LocalContext.current
+                val clipboardManager = LocalClipboardManager.current
                 AppTheme {
                     AlertDialog(
                         onDismissRequest = { dismiss() },
                         title = { Text(title) },
                         text = { Text(message) },
+                        dismissButton = {
+                            TextButton(shapes = ButtonDefaults.shapes(), onClick = {
+                                clipboardManager.setText(AnnotatedString(message))
+                                Toast.makeText(context, R.string.label_copied, Toast.LENGTH_SHORT)
+                                        .show()
+                            }) {
+                                Text(stringResource(R.string.label_copy))
+                            }
+                        },
                         confirmButton = {
                             TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                                 if (BuildConfig.DEBUG) {

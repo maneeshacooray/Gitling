@@ -55,6 +55,26 @@ abstract class JGitCompatClassVisitorFactory :
             Opcodes.ASM9,
             super.visitMethod(access, name, descriptor, signature, exceptions)
         ) {
+            // Android has no org.ietf.jgss; replace JGit's GSS auth factory before it loads.
+            override fun visitFieldInsn(
+                opcode: Int, owner: String, name: String, descriptor: String
+            ) {
+                if (opcode == Opcodes.GETSTATIC &&
+                    owner == "org/eclipse/jgit/internal/transport/sshd/GssApiWithMicAuthFactory" &&
+                    name == "INSTANCE" &&
+                    descriptor == "Lorg/eclipse/jgit/internal/transport/sshd/GssApiWithMicAuthFactory;"
+                ) {
+                    super.visitFieldInsn(
+                        Opcodes.GETSTATIC,
+                        "org/eclipse/jgit/internal/transport/sshd/JGitPublicKeyAuthFactory",
+                        "FACTORY",
+                        "Lorg/eclipse/jgit/internal/transport/sshd/JGitPublicKeyAuthFactory;"
+                    )
+                    return
+                }
+                super.visitFieldInsn(opcode, owner, name, descriptor)
+            }
+
             override fun visitMethodInsn(
                 opcode: Int, owner: String, name: String,
                 descriptor: String, isInterface: Boolean
@@ -113,6 +133,31 @@ abstract class JGitCompatClassVisitorFactory :
                         }
                     }
                 }
+                if (opcode == Opcodes.INVOKESTATIC) {
+                    // SSHD's JCA probes reject usable algorithms on Android, and JGit ships a
+                    // legacy signature list; use SshCompat's modern-first lists instead.
+                    val redirect = when {
+                        owner == "org/apache/sshd/common/BaseBuilder" && descriptor == "(Z)Ljava/util/List;" &&
+                            name == "setUpDefaultCiphers" -> "cipherFactories"
+                        owner == "org/apache/sshd/common/BaseBuilder" && descriptor == "(Z)Ljava/util/List;" &&
+                            name == "setUpDefaultMacs" -> "macFactories"
+                        owner == "org/eclipse/jgit/transport/sshd/SshdSessionFactory" &&
+                            name == "getSignatureFactories" && descriptor == "()Ljava/util/List;" -> "signatureFactories"
+                        owner == "org/apache/sshd/client/ClientBuilder" &&
+                            name == "setUpDefaultKeyExchanges" && descriptor == "(Z)Ljava/util/List;" -> "keyExchangeFactories"
+                        else -> null
+                    }
+                    if (redirect != null) {
+                        super.visitMethodInsn(
+                            Opcodes.INVOKESTATIC,
+                            "me/sheimi/sgit/compat/SshCompat",
+                            redirect,
+                            descriptor,
+                            false
+                        )
+                        return
+                    }
+                }
                 // Redirect InflaterCache.get()/release() to InflaterCompat so JGit
                 // never reuses a pooled inflater (issue #118; see header note above).
                 // Every caller is in org.eclipse.jgit.*, already in this visitor's scope.
@@ -148,7 +193,9 @@ abstract class JGitCompatClassVisitorFactory :
     }
 
     override fun isInstrumentable(classData: ClassData): Boolean =
-        classData.className.startsWith("org.eclipse.jgit.")
+        classData.className.startsWith("org.eclipse.jgit.") ||
+            classData.className == "org.apache.sshd.client.ClientBuilder" ||
+            classData.className == "org.apache.sshd.common.BaseBuilder"
 }
 
 androidComponents {
@@ -240,9 +287,12 @@ android {
 
     packaging {
         resources {
-            excludes += setOf("META-INF/LICENSE", "META-INF/LICENSE.txt", "META-INF/NOTICE")
+            excludes += setOf("META-INF/LICENSE", "META-INF/LICENSE.txt", "META-INF/NOTICE", "META-INF/DEPENDENCIES")
             excludes += "META-INF/versions/**/OSGI-INF/MANIFEST.MF"
             excludes += "plugin.properties"
+            // Duplicated by org.eclipse.jgit and org.eclipse.jgit.ssh.apache; only used by OSGi
+            // localization, which Android doesn't use.
+            excludes += "OSGI-INF/l10n/plugin.properties"
         }
         // This app has no native source of its own -- all .so files come prebuilt from
         // dependencies (e.g. Conscrypt). AGP's debug-symbol stripping for those runs the NDK's
@@ -323,11 +373,8 @@ dependencies {
     implementation(libs.androidx.compose.runtime.livedata)
 
     implementation(libs.timber)
-    implementation(libs.jsch)
     implementation(libs.jgit.core)
-    implementation(libs.jgit.ssh.jsch) {
-        exclude(group = "com.jcraft", module = "jsch")
-    }
+    implementation(libs.jgit.ssh.apache)
     implementation(libs.universal.image.loader)
     implementation(libs.secure.preferences)
     implementation(libs.conscrypt)

@@ -15,9 +15,9 @@ import java.net.URISyntaxException;
 /**
  * Covers the auth half of issue #118: a server that only offers the password over
  * keyboard-interactive (PAM setups, rsync.net) failed with "Auth fail for methods
- * publickey,password,keyboard-interactive" even though the user typed a password, because jsch
- * sends a keyboard-interactive prompt as a {@link CredentialItem.StringType} and the delegate
- * {@link UsernamePasswordCredentialsProvider} does not answer those.
+ * publickey,password,keyboard-interactive" even though the user typed a password, because the
+ * SSH transport sends a keyboard-interactive prompt as a {@link CredentialItem.StringType} and the
+ * delegate {@link UsernamePasswordCredentialsProvider} does not answer those.
  */
 public class SshCredentialsProviderTest {
 

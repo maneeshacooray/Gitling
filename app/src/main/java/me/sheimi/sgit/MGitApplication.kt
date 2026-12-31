@@ -36,12 +36,17 @@ open class MGitApplication : Application() {
             return mContext as MGitApplication
         }
 
-        @JvmStatic fun getJschCredentialsProvider(): CredentialsProvider {
+        @JvmStatic fun getSshCredentialsProvider(): CredentialsProvider {
             return mCredentialsProvider
         }
 
         init {
             MGitHttpConnectionFactory.install()
+            // Replace Android's platform "BC" provider with the bundled full bcprov. Android's
+            // built-in BC (since Android P) lacks KeyAgreement.ECDH/X25519, and Apache SSHD picks
+            // the provider named "BC" whenever it exists, which broke ECDH/curve25519 KEX.
+            // addProvider() alone silently fails because a platform provider already uses "BC".
+            Security.removeProvider(BouncyCastleProvider.PROVIDER_NAME)
             Security.addProvider(BouncyCastleProvider())
             Security.addProvider(Conscrypt.newProvider())
         }
@@ -56,7 +61,7 @@ open class MGitApplication : Application() {
             securePrefsHelper = SecurePrefsHelper(this)
             accountManager = com.manichord.mgit.auth.AccountManager(securePrefsHelper!!)
             githubAuthManager = com.manichord.mgit.auth.GitHubAuthManager(this, accountManager!!)
-            mCredentialsProvider = AndroidJschCredentialsProvider(securePrefsHelper)
+            mCredentialsProvider = AndroidSshCredentialsProvider(securePrefsHelper)
         } catch (e: SecurePrefsException) {
             Timber.e(e)
         }

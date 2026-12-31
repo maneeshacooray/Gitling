@@ -18,6 +18,8 @@
     <string name="action_import_private_key">Import Key</string>
     <string name="success_import_key">Key imported</string>
     <string name="error_import_key_failed">Couldn\'t import key</string>
+    <string name="error_generate_key_failed">Couldn\'t generate SSH key</string>
+    <string name="error_public_key_unavailable">Couldn\'t read the public key from that private key</string>
     <string name="action_mode_show_private_key">Show private key</string>
     <string name="action_mode_show_public_key">Show public key</string>
     <string name="action_mode_edit_key_password">Edit key password</string>
@@ -35,6 +37,8 @@
 
     <!-- label msg -->
     <string name="label_ok">OK</string>
+    <string name="label_copy">Copy</string>
+    <string name="label_copied">Copied to clipboard</string>
     <string name="label_remote_url">Remote URL</string>
     <string name="label_cancel">Cancel</string>
     <string name="dialog_path_title">Path</string>
@@ -134,12 +138,27 @@
     <string name="dialog_clone_too_large_title">Repository too large</string>
     <string name="dialog_clone_too_large_msg">This repository is too large to clone in full on this device. Clone just the latest history (a shallow clone) instead?</string>
     <string name="label_clone_shallow">Shallow clone</string>
+    <string name="dialog_ssh_host_key_title">Unrecognized SSH host key</string>
+    <string name="dialog_ssh_host_key_msg">The authenticity of host %1$s (%2$s key) can\'t be established.\n\nFingerprint: %3$s\n\nTrust this host key and continue?</string>
+    <string name="dialog_ssh_host_key_changed_title">SSH host key changed</string>
+    <string name="dialog_ssh_host_key_changed_msg">The host key for %1$s has changed! This could mean someone is intercepting the connection.\n\nPreviously trusted fingerprint: %2$s\nNew fingerprint (%3$s): %4$s\n\nOnly trust the new key if you know it really changed on the server.</string>
+    <string name="dialog_ssh_host_key_confirm_title">You sure?</string>
+    <string name="dialog_ssh_host_key_confirm_msg">Trust this SSH host key for %1$s?\n\nFingerprint: %2$s\n\nIf someone is intercepting your connection (a man-in-the-middle attack), they can read everything and do whatever they want to your repository. Only trust this key if you are sure it belongs to the real server.</string>
+    <string name="dialog_ssh_host_remove_title">Remove trusted host?</string>
+    <string name="dialog_ssh_host_remove_msg">Forget the trusted host key for %1$s? You will be asked to verify it again next time.</string>
+    <string name="label_ssh_host_key_fingerprint_hint">Paste fingerprint to verify (optional)</string>
+    <string name="error_ssh_host_key_fingerprint_mismatch">Fingerprint does not match</string>
+    <string name="label_trust_host_key">Trust this key</string>
+    <string name="label_trust_host_key_countdown">Trust this key (%1$ds)</string>
     <string name="dialog_ssl_untrusted_title">Certificate not trusted</string>
     <string name="dialog_ssl_untrusted_msg">This server\'s certificate could not be verified. It may be self-signed or issued by an authority your device does not trust. Trust this server from now on and continue? This is less secure, so only do it for a server you control.</string>
     <string name="label_trust_server">Trust and continue</string>
     <string name="preference_trusted_servers">Trusted servers</string>
     <string name="preference_trusted_servers_summary">Review servers trusted despite certificate warnings</string>
     <string name="preference_trusted_servers_none">No servers have been trusted.</string>
+    <string name="preference_ssh_trusted_hosts">Trusted SSH hosts</string>
+    <string name="preference_ssh_trusted_hosts_summary">Review SSH host key fingerprints you have confirmed</string>
+    <string name="preference_ssh_trusted_hosts_none">No SSH hosts have been trusted.</string>
     <string name="dialog_show_unstaged_diff">Unstaged diff</string>
     <string name="dialog_show_staged_diff">Staged diff</string>
     <string name="dialog_show_invalid_remote">Invalid remote report</string>

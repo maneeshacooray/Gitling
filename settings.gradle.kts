@@ -11,8 +11,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // JitPack for jsch fork
-        maven { url = uri("https://jitpack.io") }
     }
 }
 

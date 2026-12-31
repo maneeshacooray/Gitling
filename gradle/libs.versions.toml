@@ -14,7 +14,6 @@ androidx-recyclerview = "1.4.0"
 androidx-vectordrawable = "1.2.0"
 google-material = "1.13.0"
 timber = "5.0.1"
-jsch = "0.2.22"
 jgit = "7.3.0.202506031305-r"
 image-loader = "1.9.5"
 secure-preferences = "0.1.7"
@@ -62,9 +61,8 @@ material = { group = "com.google.android.material", name = "material", version.r
 material-kolor = { group = "com.materialkolor", name = "material-kolor", version.ref = "material-kolor" }
 
 # Network & SSH
-jsch = { group = "com.github.mwiede", name = "jsch", version.ref = "jsch" }
 jgit-core = { group = "org.eclipse.jgit", name = "org.eclipse.jgit", version.ref = "jgit" }
-jgit-ssh-jsch = { group = "org.eclipse.jgit", name = "org.eclipse.jgit.ssh.jsch", version.ref = "jgit" }
+jgit-ssh-apache = { group = "org.eclipse.jgit", name = "org.eclipse.jgit.ssh.apache", version.ref = "jgit" }
 conscrypt = { group = "org.conscrypt", name = "conscrypt-android", version.ref = "conscrypt" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 bcprov = { group = "org.bouncycastle", name = "bcprov-jdk18on", version.ref = "bcprov" }
